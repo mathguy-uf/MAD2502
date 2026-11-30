@@ -202,22 +202,6 @@ if (lectureShell) {
   });
 }
 
-// Applied Data uses the same three access choices.
-const appliedDataNotebooks = {
-  'eBird API': 'applied_data/01_ebird_api.ipynb',
-  'pandas Basics': 'applied_data/02_pandas_basics.ipynb',
-  'Statistics Villains': 'applied_data/03_statistics_villains.ipynb',
-  'Data Rescue Kit': 'applied_data/04_data_rescue_kit.ipynb',
-};
-
-document.querySelectorAll('#applied-data .tutorial-card').forEach((card) => {
-  const title = card.querySelector('h3')?.textContent.trim();
-  const path = appliedDataNotebooks[title];
-  if (!path) return;
-  card.querySelector('.button-disabled')?.remove();
-  card.appendChild(notebookActions(path));
-});
-
 // Keep the course learning rhythm visible on the homepage.
 const pathways = document.querySelector('.pathways');
 if (pathways && !document.getElementById('learning-pattern')) {
