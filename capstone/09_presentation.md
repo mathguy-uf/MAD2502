@@ -12,7 +12,9 @@ Unless Canvas gives a different current instruction, plan for a **10–12 minute
 
 That time belongs to the whole group. Rehearse the full presentation, including transitions between speakers, so the project finishes within the limit.
 
-If your group presented in class, post a note on the Canvas discussion board saying so and attach your PowerPoint exported as a PDF. See the [final checklist](12_final_checklist.md), and follow Canvas for presentation and submission arrangements.
+Whether you present live or submit a recording, explain the mathematics for an audience that has taken Calculus I. Check Canvas for the presentation options available to your group and follow the instructions for your format, including how to submit.
+
+If your group presented in class, post a note on the Canvas discussion board saying so and attach your PowerPoint exported as a PDF. See the [final checklist](12_final_checklist.md).
 
 ## Demonstrate what works
 
