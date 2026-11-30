@@ -8,7 +8,6 @@ claim to launch the Colab or Binder frontend.
 import contextlib
 import io
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -82,39 +81,45 @@ class DataBoundaries(unittest.TestCase):
         get.assert_not_called()
 
     def test_pandas_local_and_no_local_file(self):
-        loader = code_cell("applied_data/02_pandas_basics.ipynb", "LOCAL_PATHS")
-        expected = pd.read_csv(ROOT / "applied_data/data/campus_events.csv")
-        previous = Path.cwd()
-        try:
-            for folder in [ROOT, ROOT / "applied_data"]:
-                os.chdir(folder)
+        loader = code_cell(
+            "applied_data/02_pandas_basics.ipynb", "pd.read_csv(data_source)"
+        )
+        csv_path = ROOT / "applied_data/data/campus_events.csv"
+        expected = pd.read_csv(csv_path)
+        raw_url = (
+            "https://raw.githubusercontent.com/mathguy-uf/MAD2502/main/"
+            "applied_data/data/campus_events.csv"
+        )
+
+        for folder in (ROOT, ROOT / "applied_data"):
+            with (
+                self.subTest(cwd=folder),
+                contextlib.chdir(folder),
+                patch("urllib.request.urlopen") as urlopen,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
                 namespace = {}
-                with (
-                    patch.object(requests, "get") as get,
-                    contextlib.redirect_stdout(io.StringIO()),
-                ):
-                    exec(loader, namespace)
-                get.assert_not_called()
+                exec(loader, namespace)
+                urlopen.assert_not_called()
+                self.assertEqual(namespace["data_source"], csv_path.relative_to(folder))
                 pd.testing.assert_frame_equal(namespace["events"], expected)
-            with tempfile.TemporaryDirectory() as folder:
-                os.chdir(folder)
-                response = Mock(
-                    text=(ROOT / "applied_data/data/campus_events.csv").read_text()
-                )
-                namespace = {}
-                with (
-                    patch.object(requests, "get", return_value=response) as get,
-                    contextlib.redirect_stdout(io.StringIO()),
-                ):
-                    exec(loader, namespace)
-                self.assertEqual(
-                    get.call_args.args[0],
-                    "https://raw.githubusercontent.com/mathguy-uf/MAD2502/main/applied_data/data/campus_events.csv",
-                )
-                response.raise_for_status.assert_called_once()
-                pd.testing.assert_frame_equal(namespace["events"], expected)
-        finally:
-            os.chdir(previous)
+
+        # Intercept the HTTP transport, leaving pandas to parse the real CSV.
+        response = io.BytesIO(csv_path.read_bytes())
+        response.headers = {}
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            contextlib.chdir(folder),
+            patch("urllib.request.urlopen", return_value=response) as urlopen,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            namespace = {}
+            exec(loader, namespace)
+            urlopen.assert_called_once()
+            request = urlopen.call_args.args[0]
+            self.assertEqual(request.full_url, raw_url)
+            self.assertEqual(namespace["data_source"], raw_url)
+            pd.testing.assert_frame_equal(namespace["events"], expected)
 
     def test_villains_embedded_sample_matches_file(self):
         namespace = {}
