@@ -97,7 +97,7 @@ Unless Canvas gives a different current instruction, plan for:
 
 - **one ZIP per group** containing code, README, necessary ancillary files, and the paper as a PDF;
 - **one coherent group report**, roughly **5 pages per student**;
-- a **10–12 minute group presentation**;
+- a **10–12 minute group presentation** that explains the math at the [Calculus I level](09_presentation.md);
 - clear, readable figures with informative labels/captions;
 - cited data sources and background sources;
 - reproducible instructions for obtaining the data and running the code;
@@ -148,7 +148,7 @@ That is not automatically a failure. Record it in the [Project Journal](05_proje
 
 ## What Canvas controls
 
-The expectations above describe the general capstone structure. Canvas remains authoritative for requirements, grading, submission instructions, and course-specific AI-use rules.
+The expectations above describe the general capstone structure. Canvas remains authoritative for requirements, grading, the presentation options available to your group, presentation and submission instructions, and course-specific AI-use rules.
 
 ## Working with your group on GitHub
 
