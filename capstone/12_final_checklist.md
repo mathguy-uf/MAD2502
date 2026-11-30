@@ -2,7 +2,7 @@
 
 [Capstone home](README.md) · [Last-minute tips](13_last_minute_tips.md)
 
-Follow Canvas for official submission instructions, presentation arrangements, and instructor updates.
+Check Canvas for the presentation options available to your group, the applicable presentation and submission instructions, and instructor updates.
 
 ## Submit one ZIP per group
 
@@ -25,7 +25,7 @@ Use the [project README template](../templates/project_readme.md) and [reproduci
 |---|---|
 | Tell the complete research story: question, background, sources, methods, results, and limits. | Show the research question, main source, working result, supporting check, and conclusion. |
 | Explain meaningful failed approaches, bugs, changes of direction, and what you learned. | Follow one clear path through the strongest functioning parts of the project. |
-| Record decisions, contributions, and reproducibility details. | Demonstrate and explain evidence the audience can understand. |
+| Record decisions, contributions, and reproducibility details. | Demonstrate and explain evidence at the [Calculus I level](09_presentation.md), whether presenting live or submitting a recording. |
 | Roughly **5 pages per student**, combined into one report. | **10–12 minutes for the entire group**. |
 
 Discuss limitations that affect your conclusion in both products. A failed experiment can still be valuable when you explain the method, evidence, and what the result does and does not establish.
@@ -51,7 +51,7 @@ For numerical work, compare with a known solution or examine error as the step s
 - Keep brief research-log entries: **question → action → evidence → next step**. Preserve important failed attempts and decisions for the paper.
 - Verify important facts, calculations, and citations using original sources and independent checks. Repeated claims in an AI answer or social-media feed are not verification. Look for counterexamples and evidence that could change your conclusion.
 - Follow the course AI-use rules and document assistance as required. You must be able to explain and verify the code and results you submit.
-- Use public or synthetic data when possible. For sensitive or restricted information, UF's NaviGator guidance permits only approved models deployed on HiPerGator, identified as **LOCAL**, with the appropriate permissions and data classification. **CLOUD** models are not approved for that information. Check [UF's current usage guidance](https://docs.ai.it.ufl.edu/docs/navigator_chat/intro/) and [model classifications](https://docs.ai.it.ufl.edu/docs/navigator_models/) before uploading. A LOCAL label does not grant permission to use someone else's data.
+- Use public or synthetic data when possible. For sensitive or restricted information, UF's NaviGator guidance permits only approved models deployed on HiPerGator, identified as **LOCAL**, with the appropriate permissions and data classification. **CLOUD** models are not approved for that information. Check [UF's current usage guidance](https://docs.navigator.ai.ufl.edu/docs/chat#data-and-models) and [model classifications](https://docs.navigator.ai.ufl.edu/docs/models) before uploading. A LOCAL label does not grant permission to use someone else's data.
 
 ## Before you submit
 
