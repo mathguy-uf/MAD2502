@@ -175,7 +175,10 @@ if (lectureShell) {
         <h2 id="lectures-title">Lectures</h2>
         <p>Reviewed notebooks for the Python and computational-mathematics path. Chapter numbers follow the textbook.</p>
       </div>
-      <a class="text-link" href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/README.md">Full lecture index →</a>
+      <div class="notebook-actions"><a class="text-link" href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/README.md">Full lecture index →</a>
+<a href="demos/root-finding.html">Newton and bisection</a>
+<a href="demos/least-squares.html">Fit a quadratic coefficient</a>
+<a href="demos/float-spacing.html">Explore floating-point spacing</a></div>
     </div>`;
 
   lectureGroups.forEach((group) => {
