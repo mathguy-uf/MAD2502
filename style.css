@@ -449,3 +449,21 @@ code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospac
   *, *::before, *::after { transition: none !important; }
 }
 
+
+/* The lecture directory and prediction exercise use native disclosure controls. */
+.predict-card {padding:clamp(1.2rem,3vw,2rem);background:#11264a;color:white;border-radius:16px}
+.predict-card h2 {margin:.45rem 0;font-size:1.65rem}
+.predict-card pre {font-size:clamp(.85rem,2vw,1.1rem);line-height:1.65;padding:.8rem 0;color:#d3ecff}
+.predict-card a {color:#e2efff;text-decoration:underline}
+.predict-card summary,.lecture-unit summary {cursor:pointer;font-weight:750}
+.practice-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1rem}
+.practice-card {display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #b7c7db;border-top:4px solid #225490;border-radius:10px;padding:1.25rem;color:#153557;text-decoration:none}
+.practice-card p {flex:1}.practice-card strong,.lecture-links a {color:#173d86;text-decoration:underline}
+.practice-card h3,.lecture-row h3 {margin:.35rem 0}.practice-card small,.lecture-row small {color:#52657a}
+.lecture-unit {background:white;border:1px solid #c1cfe0;border-radius:8px;margin:.7rem 0}
+.lecture-unit summary {padding:1rem;color:#173d70}.lecture-unit summary small {margin-left:.5rem;font-weight:500}
+.lecture-row {display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid #dce3ec;padding:1rem}
+.lecture-row p {margin:0}.lecture-links {display:flex;flex-wrap:wrap;gap:.75rem;min-width:min(100%,245px)}
+#current h2,#lectures h2,#capstone-title {font-size:clamp(1.85rem,4vw,3rem);margin:0}
+#practice {scroll-margin-top:6rem}.capstone-resource-grid {margin-bottom:2rem}
+@media(max-width:760px){.lecture-row {display:block}.lecture-links {margin-top:.65rem}}

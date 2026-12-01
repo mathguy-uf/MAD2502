@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0021A5">
   <meta name="description" content="MAD 2502 Computational Mathematics with Python course resources: lectures, applied data tutorials, capstone help, examples, and GitHub guidance.">
   <title>MAD 2502 | Computational Mathematics</title>
-  <link rel="stylesheet" href="style.css?v=1.1.0">
+  <link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -20,6 +20,7 @@
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
       <nav class="site-nav" id="siteNav" aria-label="Main navigation">
         <a href="#lectures">Lectures</a>
+        <a href="#practice">Practice</a>
         <a href="#applied-data">Applied Data</a>
         <a href="#capstone">Capstone</a>
         <a href="#github">Using GitHub</a>
@@ -36,101 +37,34 @@
           <p class="eyebrow">UNIVERSITY OF FLORIDA · MAD 2502</p>
           <h1>Computational Mathematics <span>with Python</span></h1>
           <p class="hero-lead">Learn the ideas, experiment with code, work with real data, and build a computational project of your own.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#capstone">Finish your capstone</a>
-            <a class="button button-secondary" href="#github">New to GitHub?</a>
-          </div>
-          <div class="hero-tags" aria-label="Course topics">
-            <span>Python</span><span>Computational thinking</span><span>APIs</span><span>pandas</span><span>Visualization</span>
-          </div>
+          <div class="hero-actions"><a class="button button-primary" href="#lectures">Find a lecture</a><a class="button button-secondary" href="#capstone">Work on the capstone</a></div>
         </div>
-
-        <aside class="code-card" aria-label="Course idea">
-          <div class="code-card-top"><span></span><span></span><span></span></div>
-          <pre><code><span class="code-comment"># computational thinking</span>
-question = <span class="code-string">"What can we learn?"</span>
-
-data = get_data()
-result = analyze(data)
-
-<span class="code-keyword">if</span> result.is_interesting():
-    explain(result)
-    ask_better_question()</code></pre>
-        </aside>
+        <aside class="predict-card"><small>PYTHON WARM-UP</small><h2>What will this print?</h2><pre><code>scores = [72, 85, 91]
+revised = scores
+revised[0] = 100
+print(scores[0])</code></pre><details><summary>Reveal the output</summary><p><strong>100.</strong> Both names refer to the same list. Predict what changes if line 2 uses <code>scores.copy()</code>.</p><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/02_variables_data_structures.ipynb">Explore lists in Chapter 2 →</a></details></aside>
       </div>
     </section>
 
-    <aside class="capstone-notice page-shell" aria-label="Capstone project guidance">
-      <div><strong>Capstone project · Finish with evidence you can explain</strong><p>One group ZIP: code, README, necessary ancillary files, and paper PDF. Follow Canvas for official submission instructions.</p></div>
-      <a class="button button-primary" href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/12_final_checklist.md">Final submission checklist</a>
-    </aside>
-
-    <section class="current-section" id="current" aria-labelledby="current-title">
-      <div class="page-shell">
-        <div class="current-card">
-          <div class="current-badge">FEATURED FROM THE COURSE</div>
-          <div class="current-main">
-            <div>
-              <p class="section-kicker">Chapter 9</p>
-              <h2 id="current-title">Floating-Point Arithmetic</h2>
-              <p>See why computers cannot represent every real number exactly, explore IEEE-754, and learn why numerical comparisons need tolerance.</p>
-            </div>
-            <div class="current-actions">
-              <span class="status-pill">Featured notebook</span>
-              <a class="button button-primary" href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/09_floating_point.ipynb">View on GitHub</a>
-              <a class="button button-secondary" href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/09_floating_point.ipynb">Run in Colab</a>
-              <a class="button button-secondary" href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/09_floating_point.ipynb">Launch Binder</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pathways page-shell" aria-labelledby="pathways-title">
-      <div class="section-heading centered-heading">
-        <p class="section-kicker">CHOOSE WHERE YOU NEED TO GO</p>
-        <h2 id="pathways-title">Use the course, not the file tree</h2>
-        <p>Start with what you are trying to do. The website will take you to the right notebook or resource.</p>
-      </div>
-
-      <div class="pathway-grid">
-        <a class="pathway-card blue-card" href="#lectures"><span class="pathway-number">01</span><span class="pathway-icon" aria-hidden="true">&lt;/&gt;</span><h3>Lectures</h3><p>Follow the course from Python foundations into computational mathematics.</p><span class="card-link">View lectures →</span></a>
-        <a class="pathway-card orange-card" href="#applied-data"><span class="pathway-number">02</span><span class="pathway-icon" aria-hidden="true">{ }</span><h3>Applied Data</h3><p>Use APIs, pandas, web data, files, and visualization with real information.</p><span class="card-link">Explore data →</span></a>
-        <a class="pathway-card green-card" href="#capstone"><span class="pathway-number">03</span><span class="pathway-icon" aria-hidden="true">▲</span><h3>Capstone</h3><p>Move from an idea to data, analysis, a report, and a clear presentation.</p><span class="card-link">Build your project →</span></a>
-        <a class="pathway-card purple-card" href="#github"><span class="pathway-number">04</span><span class="pathway-icon" aria-hidden="true">git</span><h3>Using GitHub</h3><p>Learn the few Git commands you actually need and choose how to run notebooks.</p><span class="card-link">Learn the workflow →</span></a>
-      </div>
-    </section>
-
-    <section class="content-section light-section" id="lectures" aria-labelledby="lectures-title">
-      <div class="page-shell">
-        <div class="section-heading split-heading">
-          <div><p class="section-kicker">LEARN</p><h2 id="lectures-title">Lectures</h2><p>Find the complete reviewed lecture sequence and notebook links in the lecture index.</p></div>
-          <div class="notebook-actions"><a class="text-link" href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/README.md">Full lecture index →</a>
-<a href="demos/root-finding.html">Newton and bisection</a>
-<a href="demos/least-squares.html">Fit a quadratic coefficient</a>
-<a href="demos/float-spacing.html">Explore floating-point spacing</a></div>
-        </div>
-
-        <div class="resource-grid">
-          <article class="resource-card available">
-            <div class="resource-top"><span class="chapter">03</span><span class="available-label">Available</span></div>
-            <h3>Functions &amp; Scope</h3>
-            <p>Functions, parameters, keyword arguments, local variables, and nested functions.</p>
-            <div class="notebook-actions">
-              <a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/03_functions.ipynb">View on GitHub</a>
-              <a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/03_functions.ipynb">Run in Colab</a>
-              <a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/03_functions.ipynb">Launch Binder</a>
-            </div>
-          </article>
-          <article class="resource-card available">
-            <div class="resource-top"><span class="chapter">10</span><span class="available-label">Available</span></div>
-            <h3>Errors &amp; Exceptions</h3><p>Runtime errors, input validation, <code>try / except</code>, and raising errors.</p>
-            <div class="notebook-actions"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/10_errors.ipynb">View on GitHub</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/10_errors.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/10_errors.ipynb">Launch Binder</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
+    <section class="content-section" id="current" aria-labelledby="current-title"><div class="page-shell" id="practice"><h2 id="current-title">Interactive practice</h2><p>Make a prediction, then change one value to test it.</p><div class="practice-grid"><a class="practice-card" href="demos/float-spacing.html"><small>Chapter 09</small><h3>Floating-point spacing</h3><p>At what power of two does adding 1 stop changing the stored value?</p><strong>Move the exponent →</strong></a>
+<a class="practice-card" href="demos/least-squares.html"><small>Chapter 16</small><h3>Least squares</h3><p>Which coefficient makes the squared residuals smallest?</p><strong>Adjust the curve →</strong></a>
+<a class="practice-card" href="demos/root-finding.html"><small>Chapter 19</small><h3>Newton and bisection</h3><p>Why can Newton’s iterates move away from a root while a bisection bracket shrinks?</p><strong>Step through the methods →</strong></a></div></div></section>
+    <section class="content-section light-section" id="lectures" aria-labelledby="lectures-title"><div class="page-shell"><h2 id="lectures-title">Lecture notebooks</h2><p>Choose a unit. Read the examples on GitHub or open a runnable copy in Colab or Binder.</p>
+<details class="lecture-unit" open><summary>Getting started <small>Ch. 01–03</small></summary><article class="lecture-row"><div><small>Chapter 01</small><h3>Python Basics</h3><p>Python, Jupyter, scalar types, operators, input, modules, and first errors.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/01_python_basics.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/01_python_basics.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/01_python_basics.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 02</small><h3>Variables &amp; Data Structures</h3><p>Variables, strings, lists, tuples, sets, and dictionaries.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/02_variables_data_structures.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/02_variables_data_structures.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/02_variables_data_structures.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 2.7</small><h3>NumPy Basics</h3><p>Arrays, shape, dtype, vectorization, slicing, filtering, and summaries.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/02_numpy_basics.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/02_numpy_basics.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/02_numpy_basics.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 03</small><h3>Functions</h3><p>Parameters, arguments, return values, defaults, scope, and reusable computations.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/03_functions.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/03_functions.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/03_functions.ipynb">Launch Binder</a></div></article></details>
+<details class="lecture-unit"><summary>Core Python <small>Ch. 04–07</small></summary><article class="lecture-row"><div><small>Chapter 04</small><h3>Branching</h3><p>Boolean conditions, if/elif/else, boundaries, validation, and tolerances.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/04_branching.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/04_branching.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/04_branching.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 05</small><h3>Iteration</h3><p>for and while loops, range, accumulators, counters, zip, and repeated approximation.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/05_iteration.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/05_iteration.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/05_iteration.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 06</small><h3>Recursion</h3><p>Base cases, recursive steps, tracing, factorial, Fibonacci, and palindromes.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/06_recursion.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/06_recursion.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/06_recursion.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 07</small><h3>Object-Oriented Programming</h3><p>Classes, objects, attributes, methods, self, constructors, and inheritance.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/07_oop.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/07_oop.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/07_oop.ipynb">Launch Binder</a></div></article></details>
+<details class="lecture-unit"><summary>Computational tools <small>Ch. 09–12</small></summary><article class="lecture-row"><div><small>Chapter 09</small><h3>Floating-Point Arithmetic</h3><p>Binary, IEEE-754, finite precision, error, cancellation, and tolerant comparisons.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/09_floating_point.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/09_floating_point.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/09_floating_point.ipynb">Launch Binder</a><a href="demos/float-spacing.html">Try demo</a></div></article>
+<article class="lecture-row"><div><small>Chapter 10</small><h3>Errors &amp; Debugging</h3><p>Syntax/runtime/logical errors, exceptions, tests, and a repeatable debugging routine.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/10_errors.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/10_errors.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/10_errors.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 11</small><h3>Working with Files</h3><p>TXT, CSV, JSON, Pickle, HDF5, paths, modules, and file safety.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/11_files.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/11_files.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/11_files.ipynb">Launch Binder</a></div></article>
+<article class="lecture-row"><div><small>Chapter 12</small><h3>Graphics</h3><p>Matplotlib, Figure/Axes, plot layers, accessibility, 3-D, maps, and animation.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/12_graphics.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/12_graphics.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/12_graphics.ipynb">Launch Binder</a></div></article></details>
+<details class="lecture-unit"><summary>Mathematical applications <small>Ch. 16–19</small></summary><article class="lecture-row"><div><small>Chapter 16</small><h3>Least-Squares Regression</h3><p>Residuals, SSE, linear fits, R², residual plots, nonlinear fits, and model caution.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/16_regression.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/16_regression.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/16_regression.ipynb">Launch Binder</a><a href="demos/least-squares.html">Try demo</a></div></article>
+<article class="lecture-row"><div><small>Chapter 19</small><h3>Root Finding</h3><p>Bisection, Newton’s method, convergence, failure cases, and verification.</p></div><div class="lecture-links"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb">Read notebook</a><a href="https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb">Run in Colab</a><a href="https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/19_root_finding.ipynb">Launch Binder</a><a href="demos/root-finding.html">Try demo</a></div></article></details>
+<p><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/README.md">Full lecture index →</a></p></div></section>
     <section class="content-section" id="applied-data" aria-labelledby="data-title">
       <div class="page-shell">
         <div class="section-heading split-heading"><div><p class="section-kicker">USE IT</p><h2 id="data-title">Applied Data</h2><p>Move from an outside data source to something you can actually investigate.</p></div><a class="text-link" href="https://github.com/mathguy-uf/MAD2502/blob/main/applied_data/README.md">Learning path →</a></div>
@@ -146,10 +80,20 @@ result = analyze(data)
 
     <section class="content-section capstone-section" id="capstone" aria-labelledby="capstone-title">
       <div class="page-shell">
+        <h2 id="capstone-title">Capstone project</h2><p>Start with a question your anchor source can answer. Choose the stage your group is working on.</p>
+<nav class="capstone-resource-grid" aria-label="Capstone resources"><a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/update_1.md"><strong>Update 1 checkpoint</strong><span>Choose a working question and identify the source that anchors it.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/14_update_2.md"><strong>Update 2 checkpoint</strong><span>Show actual data, code, output, a first result, and team progress.</span></a>
+<a href="capstone/06_research_tree.html"><strong>The research tree</strong><span>Trace the decisions and detours behind your final result.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/08_final_report.md"><strong>Write the paper</strong><span>Tell the full research story, including useful failures and decisions.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/09_presentation.md"><strong>Build the presentation</strong><span>Plan a 10–12 minute talk around working results and verification.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/13_last_minute_tips.md"><strong>Last-minute project tips</strong><span>Data checks, 80/20 splits, pair plots, baselines, and numerical checks.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/15_data_source_recovery.md"><strong>When a data source goes down</strong><span>Find official mirrors, preserve a reliable snapshot, and revise your question when needed.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/11_github_group_projects.md"><strong>GitHub for group projects</strong><span>Share code and notebooks without overwriting teammates' work.</span></a>
+<a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/README.md"><strong>Full capstone guide</strong><span>Follow the pathway from a question to a reproducible project.</span></a></nav>
         <div class="capstone-grid">
           <div class="section-heading">
             <p class="section-kicker">CAPSTONE · FINAL PROJECT</p>
-            <h2 id="capstone-title">Document the research.<br>Demonstrate the results.</h2>
+            <h3>Prepare the final submission</h3>
             <p>Your paper tells the full research story, including meaningful failures. Your presentation shows what works and the evidence supporting it.</p>
             <p>Focus on a reproducible result, a defensible conclusion, and clear communication. Follow Canvas for official submission instructions.</p>
             <a class="button button-light" href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/12_final_checklist.md">Open final submission checklist</a>
@@ -168,17 +112,7 @@ result = analyze(data)
           <h3>Convince me that your research works</h3>
           <p><strong>Claim → check → evidence → limit.</strong> Start with one small Python result, verify it independently, and explain what the data cannot prove. If the source or question changes, document why. Cite the main source and have a teammate reproduce the result using your README.</p>
         </div>
-        <nav class="capstone-resource-grid" aria-label="Capstone resources">
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/README.md"><strong>Full capstone guide</strong><span>Follow the pathway from a question to a reproducible project.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/13_last_minute_tips.md"><strong>Last-minute project tips</strong><span>Data checks, 80/20 splits, pair plots, baselines, and numerical checks.</span></a>
-          <a href="capstone/06_research_tree.html"><strong>The research tree</strong><span>Trace the decisions and detours behind your final result.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/08_final_report.md"><strong>Write the paper</strong><span>Tell the full research story, including useful failures and decisions.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/09_presentation.md"><strong>Build the presentation</strong><span>Plan a 10–12 minute talk around working results and verification.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/update_1.md"><strong>Update 1 checkpoint</strong><span>Choose a working question and identify the source that anchors it.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/14_update_2.md"><strong>Update 2 checkpoint</strong><span>Show actual data, code, output, a first result, and team progress.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/11_github_group_projects.md"><strong>GitHub for group projects</strong><span>Share code and notebooks without overwriting teammates' work.</span></a>
-          <a href="https://github.com/mathguy-uf/MAD2502/blob/main/capstone/15_data_source_recovery.md"><strong>When a data source goes down</strong><span>Find official mirrors, preserve a reliable snapshot, and revise your question when needed.</span></a>
-        </nav>
+        
       </div>
     </section>
 
@@ -187,7 +121,7 @@ result = analyze(data)
         <div>
           <div class="section-heading">
             <p class="section-kicker">NEW TO GITHUB?</p>
-            <h2 id="github-title">You only need a few things.</h2>
+            <h2 id="github-title">Using GitHub</h2>
             <p>GitHub stores the course material. You can read a notebook there, run it in a hosted browser, or keep your own local copy with Git.</p>
           </div>
           <div class="github-methods">
@@ -245,7 +179,7 @@ result = analyze(data)
 
     <section class="help-strip">
       <div class="page-shell help-grid">
-        <div><p class="section-kicker">STUCK?</p><h2>Start with the error, not with panic.</h2><p>Read the message. Check the cell above it. Check variable names, types, file paths, and the selected Python kernel. Debugging is part of computational mathematics.</p></div>
+        <div><p class="section-kicker">STUCK?</p><h2>Debug a notebook</h2><p>Read the message. Check the cell above it. Check variable names, types, file paths, and the selected Python kernel. Debugging is part of computational mathematics.</p></div>
         <a class="button button-light" href="https://github.com/mathguy-uf/MAD2502/blob/main/START_HERE.md">Troubleshooting basics</a>
       </div>
     </section>
@@ -256,7 +190,7 @@ result = analyze(data)
     <div class="page-shell footer-note">Educational course resource. This is not an official University of Florida website.</div>
   </footer>
 
-  <script src="script.js?v=1.0.1"></script>
+  <script src="script.js?v=2.0"></script>
 </body>
 </html>
 
