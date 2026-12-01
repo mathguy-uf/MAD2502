@@ -30,7 +30,7 @@ Follow these steps in order. It is normal to move backward when the data teach y
 | **5** | Get one small Python result early | [First Python Result](03_first_python_result.md) | Data loaded, inspected, and one useful result |
 | **6** | Choose a reasonable analysis | [Analysis Menu](04_analysis_menu.md) | A method that matches the question |
 | **7** | Keep a project journal | [Project Journal](05_project_journal.md) | A short entry after every work session |
-| **8** | Handle mistakes and failed attempts | [Research Tree](06_research_tree.md) | A record of what failed, what you learned, and what changed |
+| **8** | Handle mistakes and failed attempts | [Research Tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) | A record of what failed, what you learned, and what changed |
 | **9** | Interpret without overclaiming | [Responsible Interpretation](07_interpreting_results.md) | A claim whose strength matches the evidence |
 | **10** | Write the final report | [Final Report](08_final_report.md) | A documented account of the larger research process and final evidence |
 | **11** | Give the presentation | [Presentation](09_presentation.md) | One clean path through the project focused on the strongest evidence |
@@ -86,7 +86,7 @@ That branching process is part of the project, not something to hide.
 
 The two final products use the tree differently:
 
-- **Final report:** records the larger [research tree](06_research_tree.md), including meaningful mistakes, failed approaches, evidence that changed a decision, and what the team learned.
+- **Final report:** records the larger [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html), including meaningful mistakes, failed approaches, evidence that changed a decision, and what the team learned.
 - **Presentation:** follows one clean path through the tree so the audience can understand the **question → method → evidence → conclusion** without hearing every detour.
 
 A failed experiment or analysis can still support a strong project when the team clearly describes what failed, investigates why, provides evidence, explains what was learned, and avoids conclusions the evidence does not support.
@@ -144,7 +144,7 @@ Real projects change. You may discover:
 - an analysis is too complicated for the available data;
 - your original question cannot be answered.
 
-That is not automatically a failure. Record it in the [Project Journal](05_project_journal.md), explain the decision, and revise. The [Research Tree](06_research_tree.md) shows how useful detours can become part of the final report.
+That is not automatically a failure. Record it in the [Project Journal](05_project_journal.md), explain the decision, and revise. The [Research Tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) shows how useful detours can become part of the final report.
 
 ## What Canvas controls
 

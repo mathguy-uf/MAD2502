@@ -176,5 +176,5 @@ That file should remain ignored by Git and should not be committed to a public r
 
 ---
 
-[Return to the MAD 2502 course website](./)
+[Return to the MAD 2502 course website](https://mathguy-uf.github.io/MAD2502/)
 

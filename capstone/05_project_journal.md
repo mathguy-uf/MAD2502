@@ -1,6 +1,6 @@
 # Keep a Project Journal
 
-[← Analysis Menu](04_analysis_menu.md) · [Next: Research Tree →](06_research_tree.md)
+[← Analysis Menu](04_analysis_menu.md) · [Next: Research Tree →](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html)
 
 Write a short journal entry **every time your team works**, including sessions where the code fails.
 
@@ -113,4 +113,4 @@ Before ending a work session, make sure the journal explains:
 
 **what we tried → what happened → what we learned → what we decided → what comes next**
 
-Next: [Handling Mistakes with the Research Tree](06_research_tree.md)
+Next: [Handling Mistakes with the Research Tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html)

@@ -4,7 +4,7 @@
 
 The presentation has a different job from the report.
 
-The **report** records the larger [research tree](06_research_tree.md), including meaningful mistakes, failed approaches, and decisions. The **presentation** follows one clean path through that tree so the audience can understand the question, method, evidence, and conclusion without seeing every notebook cell or detour.
+The **report** records the larger [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html), including meaningful mistakes, failed approaches, and decisions. The **presentation** follows one clean path through that tree so the audience can understand the question, method, evidence, and conclusion without seeing every notebook cell or detour.
 
 ## Current expectation
 

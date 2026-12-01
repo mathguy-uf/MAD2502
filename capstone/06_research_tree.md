@@ -1,6 +1,12 @@
+---
+layout: default
+title: The Research Tree
+permalink: /capstone/06_research_tree.html
+---
+
 # The Research Tree: Mistakes, Detours, and Decisions
 
-[← Project Journal](05_project_journal.md) · [Next: Interpretation →](07_interpreting_results.md)
+[← Project Journal](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/05_project_journal.md) · [Next: Interpretation →](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/07_interpreting_results.md)
 
 Real projects do not move in a perfectly straight line. They branch.
 
@@ -20,22 +26,7 @@ Those branches are not embarrassing leftovers. They are often the evidence that 
 
 ## Think of the project as a tree
 
-```mermaid
-flowchart TD
-    Q["Question"] --> A["Investigate source A"]
-    A --> D["Try dataset A"]
-    D --> M["Needed variable missing"]
-    M --> Q2["Revise the question"]
-    Q2 --> B["Try source B"]
-    B --> C["Inspect and clean data"]
-    C --> E["Method produces an error"]
-    E --> C2["Investigate error / clean differently"]
-    C2 --> X["Try complicated method"]
-    X --> F["Evidence does not justify method"]
-    C2 --> S["Use simpler comparison + graph"]
-    S --> R["Useful result"]
-    R --> I["Interpret result + limitations"]
-```
+![Research tree showing the branches described below](research_tree.svg)
 
 Text description: the team starts with a question and investigates a source. The first dataset is missing a needed variable, so the team revises the question and tries another source. Later, an error reveals a cleaning problem. A complicated method is attempted but abandoned because the evidence does not justify it. A simpler comparison produces a useful result, which the team interprets with appropriate limitations.
 
@@ -135,4 +126,4 @@ Then write:
 
 > We changed **[source/question/cleaning/method]** because **[specific evidence]**. We learned **[lesson]**, so our next step is **[action]**.
 
-Next: [Interpret Results Responsibly](07_interpreting_results.md)
+Next: [Interpret Results Responsibly](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/07_interpreting_results.md)

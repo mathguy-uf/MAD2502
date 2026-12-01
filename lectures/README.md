@@ -1,6 +1,6 @@
 # MAD 2502 Lectures
 
-[← Return to the course website](../)
+[← Return to the course website](https://mathguy-uf.github.io/MAD2502/)
 
 These are the reviewed student-facing lecture notebooks for **MAD 2502: Computational Mathematics with Python**.
 
@@ -51,4 +51,4 @@ The canonical notebooks have been reviewed for current Python syntax, execution 
 
 Optional examples such as OOP extensions and Turtle graphics live in [`examples/`](../examples/) rather than making the main lecture path more difficult.
 
-[← Return to the course website](../)
+[← Return to the course website](https://mathguy-uf.github.io/MAD2502/)

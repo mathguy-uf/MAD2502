@@ -105,4 +105,4 @@ If not, make the question smaller.
 
 After the first result:
 
-[Research tree](06_research_tree.md) → [interpretation](07_interpreting_results.md) → [report](08_final_report.md) → [presentation](09_presentation.md) → [reproducibility and accessibility](10_reproducibility_accessibility.md)
+[Research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) → [interpretation](07_interpreting_results.md) → [report](08_final_report.md) → [presentation](09_presentation.md) → [reproducibility and accessibility](10_reproducibility_accessibility.md)

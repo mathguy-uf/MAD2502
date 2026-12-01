@@ -1,6 +1,6 @@
 # MAD 2502 Lectures
 
-[← Return to the course website](../)
+[← Return to the course website](https://mathguy-uf.github.io/MAD2502/)
 
 The lecture notebooks are the main path through the Python and computational mathematics portion of the course. They are meant to be **predicted, run, changed, and used**, not just read.
 
@@ -22,7 +22,7 @@ The guiding rule is:
 
 > **Think first. Run second. Change something. Then use it.**
 
-See [`TEACHING_PATTERN.md`](../TEACHING_PATTERN.md) for the full course pattern and [`templates/mad2502_notebook_template.ipynb`](../templates/mad2502_notebook_template.ipynb) for the standard notebook structure.
+See [`TEACHING_PATTERN.md`](../../../TEACHING_PATTERN.md) for the full course pattern and [`templates/mad2502_notebook_template.ipynb`](../../../templates/mad2502_notebook_template.ipynb) for the standard notebook structure.
 
 ---
 
@@ -54,7 +54,7 @@ Questions to keep asking:
 
 | View | Colab | Binder |
 |---|---|---|
-| [GitHub](../Lecture03.ipynb) | [Run in Colab](https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/Lecture03.ipynb) | [Launch Binder](https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/Lecture03.ipynb) |
+| [GitHub](../../../lectures/03_functions.ipynb) | [Run in Colab](https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/03_functions.ipynb) | [Launch Binder](https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/03_functions.ipynb) |
 
 ---
 
@@ -146,7 +146,7 @@ factorial(4)
 
 **Use:** Palindrome testing, recursively defined mathematics, and divide-and-conquer ideas.
 
-[Palindrome example](../palindrome.ipynb)
+[Palindrome example](../../../examples/palindrome.ipynb)
 
 ---
 
@@ -172,7 +172,7 @@ class Counter:
 
 **Use:** Model objects whose data and operations belong together. Focus on instances, attributes, methods, `__init__`, `__str__`, and inheritance.
 
-[IntSet example](../IntSetExample.ipynb)
+[IntSet example](../../../examples/intset_example.ipynb)
 
 ---
 
@@ -271,5 +271,5 @@ capstone project
 
 When a project becomes complicated, break it back into these smaller pieces. A good project is usually a collection of understandable functions and data transformations, not one giant block of code.
 
-[← Return to the course website](../)
+[← Return to the course website](https://mathguy-uf.github.io/MAD2502/)
 
