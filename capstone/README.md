@@ -12,6 +12,7 @@ Submit **one ZIP per group** containing the Python code, README, necessary ancil
 
 - **[Final submission checklist](12_final_checklist.md):** ZIP contents, paper versus presentation, sources, evidence, and responsible AI use.
 - **[Last-minute project tips](13_last_minute_tips.md):** check data, compare columns, evaluate predictions, verify numerical output, and reproduce results.
+- **[Update 1 checkpoint](update_1.md):** commit to a working question and show exactly how your anchor source can support it.
 - **[Update 2 checkpoint](14_update_2.md):** show what changed since the first update, actual data, code/output, a first result, an obstacle, and individual contributions.
 - **[When a data source goes down](15_data_source_recovery.md):** diagnose an outage, use authorized mirrors or archives, preserve a dataset snapshot, and adjust your research question responsibly.
 

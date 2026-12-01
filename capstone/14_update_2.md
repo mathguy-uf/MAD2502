@@ -1,8 +1,8 @@
 # Update 2: Show Real Progress
 
-[Capstone home](README.md) · [First Python Result](03_first_python_result.md)
+[Capstone home](README.md) · [Update 1: Question and Anchor Source](update_1.md) · [First Python Result](03_first_python_result.md)
 
-**Update 2 is a 10-point evidence checkpoint. Submit one PDF per group.** Follow Canvas for the exact grading breakdown and submission instructions.
+**Update 2 is an evidence checkpoint. Submit one PDF per group.** Follow Canvas for the exact grading breakdown and submission instructions.
 
 The goal is to show that your project is real and moving forward. A small reproducible result is useful evidence; a list of future plans alone is not.
 

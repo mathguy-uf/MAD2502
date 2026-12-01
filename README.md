@@ -24,6 +24,7 @@ Submit **one ZIP per group** containing Python code, README, necessary ancillary
 
 - [Final submission checklist](capstone/12_final_checklist.md) — paper, presentation, ZIP, sources, and verification.
 - [Last-minute project tips](capstone/13_last_minute_tips.md) — data checks, 80/20 splits for prediction, pair plots, baselines, and reproducibility.
+- [Update 1: choose a question and anchor source](capstone/update_1.md) — identify the evidence your project will use.
 - [Update 2: show real progress](capstone/14_update_2.md) — actual data, code/output, a first result, obstacles, and contributions.
 
 The **paper** records the full research story (roughly **5 pages per student**, in one group report). The **presentation** demonstrates working results and supporting evidence (**10–12 minutes for the whole group**). If you presented in class, post a note on the Canvas discussion board and attach your slides exported as a PDF.

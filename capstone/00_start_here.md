@@ -6,6 +6,8 @@ The capstone is your chance to use Python and data to investigate a question you
 
 You are **not expected to begin as a data scientist**. This is a first Python/data-science course. A successful project can use simple methods very well.
 
+Start with [Update 1](update_1.md). Choose a question and inspect the source that will anchor your investigation.
+
 ## 1. What is a capstone project?
 
 A capstone brings together the main skills from the course in one project:
