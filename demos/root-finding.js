@@ -54,11 +54,12 @@ function advance(side) {
 }
 
 function newtonBounds() {
-  if (!cubic()) return [-9, 9];
-  const root = Math.cbrt(2);
-  const start = states[0].x;
-  const pad = Math.max(0.16, Math.abs(start - root) * 0.3);
-  return [Math.min(start, root) - pad, Math.max(start, root) + pad];
+  const root = cubic() ? Math.cbrt(2) : 0;
+  const guesses = states.slice(0, step + 1).map(state => state.x);
+  const left = Math.min(root, ...guesses);
+  const right = Math.max(root, ...guesses);
+  const pad = right === left ? 0.5 : (right - left) * 0.18;
+  return [left - pad, right + pad];
 }
 
 function graph(s) {
@@ -85,11 +86,15 @@ function graph(s) {
     svg += '<defs><clipPath id="window"><rect x="58" y="28" width="620" height="280"/></clipPath></defs><g clip-path="url(#window)">';
     for (let i = 1; i <= step; i++) {
       const from = states[i-1].x, to = states[i].x;
-      const tangent = x => slope(from) * (x - to);
+      // Clip the infinite tangent to the displayed data rectangle before drawing.
+      const derivative = slope(from);
+      const tangent = x => derivative * (x - to);
+      const left = Math.max(lo, to + (low - margin) / derivative);
+      const right = Math.min(hi, to + (high + margin) / derivative);
       const latest = i === step;
       const color = latest ? "#a43e08" : "#596a7e";
       svg += '<g class="tangent" opacity="' + (latest ? 1 : 0.48) + '">'
-        + line(lo,tangent(lo),hi,tangent(hi),color,latest ? "" : "7 4")
+        + line(left,tangent(left),right,tangent(right),color,latest ? "" : "7 4")
         + point(from,f(from),color) + point(to,0,color)
         + line(to,0,to,f(to),color,"3 4") + '</g>';
     }
@@ -130,10 +135,7 @@ function draw() {
   }
   let description = "";
   if (n) {
-    const [lo, hi] = newtonBounds();
-    const outside = s.x < lo || s.x > hi;
     description = "Step " + step + " · Current guess = " + fmt(s.x) + " · f(pₙ) = " + fmt(f(s.x));
-    if (outside) description += " · This guess is outside the fixed window.";
     el("sequence").textContent = "Guesses from p₀ through step " + step + ": " + states.slice(0,step+1).map(state => fmt(state.x)).join(" → ");
   }
   else if (validBounds) description = "a = "+fmt(s.a)+", m = "+fmt(m)+", b = "+fmt(s.b)+"   ·   f(a) = "+fmt(f(s.a))+", f(m) = "+fmt(f(m))+", f(b) = "+fmt(f(s.b))+"   ·   width = "+fmt(s.b-s.a);
