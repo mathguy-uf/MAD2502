@@ -86,15 +86,10 @@ function graph(s) {
     svg += '<defs><clipPath id="window"><rect x="58" y="28" width="620" height="280"/></clipPath></defs><g clip-path="url(#window)">';
     for (let i = 1; i <= step; i++) {
       const from = states[i-1].x, to = states[i].x;
-      // Clip the infinite tangent to the displayed data rectangle before drawing.
-      const derivative = slope(from);
-      const tangent = x => derivative * (x - to);
-      const left = Math.max(lo, to + (low - margin) / derivative);
-      const right = Math.min(hi, to + (high + margin) / derivative);
       const latest = i === step;
       const color = latest ? "#a43e08" : "#596a7e";
       svg += '<g class="tangent" opacity="' + (latest ? 1 : 0.48) + '">'
-        + line(left,tangent(left),right,tangent(right),color,latest ? "" : "7 4")
+        + line(from,f(from),to,0,color,latest ? "" : "7 4")
         + point(from,f(from),color) + point(to,0,color)
         + line(to,0,to,f(to),color,"3 4") + '</g>';
     }
