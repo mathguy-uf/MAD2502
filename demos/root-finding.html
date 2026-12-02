@@ -2,17 +2,29 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Newton &amp; bisection · MAD 2502</title><link rel="stylesheet" href="lab.css"><script src="root-finding.js" defer></script></head>
 <body><main>
 <nav aria-label="Course links"><a href="../index.html#practice">← Interactive practice</a><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb">Chapter 19 lesson · Root finding</a></nav>
-<header><small>CHAPTER 19 · ROOT FINDING</small><h1>Newton &amp; bisection</h1><p>For Newton’s method, choose a starting guess and press Next tangent. The orange line meets the x-axis at the next guess, x − f(x)/f′(x). For bisection, keep the half whose endpoints have opposite signs.</p></header>
+<header><small>CHAPTER 19 · ROOT FINDING</small><h1>Newton &amp; bisection</h1></header>
 <section class="controls" aria-label="Experiment settings">
 <label>Function <select id="fn"><option value="cubic">x³ − 2</option><option value="cubeRoot">∛x</option></select></label>
 <label>Method <select id="method"><option value="newton">Newton</option><option value="bisect">Bisection</option></select></label>
-<label id="guess">Starting guess <output id="xval"></output><input id="x" type="range" min="-2" max="3" step=".1" value="1"></label>
+<label id="guess">Starting guess p₀ <output id="xval"></output><input id="x" type="range" min="-2" max="3" step=".1" value="1"></label>
+<label id="step-setting">Number of steps <select id="steps"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
 <label class="bounds" hidden>Left endpoint <input id="a" type="number" min="-10" max="10" step="any" value="1"></label>
 <label class="bounds" hidden>Right endpoint <input id="b" type="number" min="-10" max="10" step="any" value="2"></label>
 </section>
+<div id="newton-guide">
+  <ol><li>Choose your first guess, <i>p</i><sub>0</sub>, with the slider.</li>
+  <li>Select how many Newton steps to take. Press <strong>Next tangent</strong> for one step or <strong>Show selected steps</strong> to see the whole run.</li>
+  <li>Follow the tangent from (<i>pₙ</i>, <i>f</i>(<i>pₙ</i>)) to its x-intercept, <i>pₙ₊₁</i> = <i>pₙ</i> − <i>f</i>(<i>pₙ</i>)/<i>f′</i>(<i>pₙ</i>).</li></ol>
+  <p>The newest tangent is solid orange. Earlier tangents are faded and dashed. The diamond marks the root. The axes stay fixed as you step.</p>
+</div>
+<p id="bisect-guide" hidden>Choose endpoints with opposite signs. Check the midpoint and keep the half whose endpoints still have opposite signs.</p>
 <svg id="plot" viewBox="0 0 720 360" role="img" aria-label="Function graph and current iteration. Numerical values follow."></svg>
-<div id="bracket-view" hidden><strong>Bracket within the original interval</strong><div id="track" aria-hidden="true"><div id="retained"></div></div><span id="fraction"></span></div><p id="readout" class="result"></p><div class="actions"><button id="next">Next tangent</button><button id="left" hidden>Keep left half</button><button id="right" hidden>Keep right half</button><button id="reset">Restart</button></div>
+<div id="bracket-view" hidden><strong>Bracket within the original interval</strong><div id="track" aria-hidden="true"><div id="retained"></div></div><span id="fraction"></span></div><p id="readout" class="result"></p><div class="actions"><button id="next">Next tangent</button><button id="run">Show selected steps</button><button id="left" hidden>Keep left half</button><button id="right" hidden>Keep right half</button><button id="reset">Restart</button></div>
 <p id="feedback" role="status"></p>
 <label>Review iteration <output id="count">0</output><input id="history" type="range" min="0" max="0" value="0"></label>
-<p>After taking a step, move Review iteration to revisit it. Try ∛x starting at 1. Does following the tangent bring you closer to zero?</p>
+<p id="sequence"></p>
+<section aria-labelledby="failure-title"><h2 id="failure-title">When Newton’s method moves away from the root</h2>
+<p>For <i>f</i>(<i>x</i>) = ∛<i>x</i>, the root is 0. Start at <i>p</i><sub>0</sub> = 1. The first tangent crosses the axis at −2. Predict where the second tangent will cross.</p>
+<button id="example">Try ∛x from p₀ = 1</button>
+<details><summary>Why do the guesses move away?</summary><p>For x ≠ 0, f′(x) = 1/(3(∛x)²), so f(x)/f′(x) = 3x. Each update gives pₙ₊₁ = −2pₙ. The guesses 1, −2, 4, −8 alternate sides and double their distance from zero.</p></details></section>
 </main></body></html>

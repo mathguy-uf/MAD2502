@@ -18,6 +18,7 @@ function restart() {
 function stopReason({x,a,b}) {
   if (newton()) {
     if (Math.abs(f(x)) < 1e-10) return "Root reached within residual tolerance 10⁻¹⁰.";
+    if (step >= Number(el("steps").value)) return "Selected step count reached.";
     if (slope(x) === 0) return "Horizontal tangent. Choose a different starting guess.";
   } else {
     if (![a,b].every(v => Number.isFinite(v) && Math.abs(v) <= 10) || a >= b)
@@ -52,10 +53,18 @@ function advance(side) {
   draw();
 }
 
-function graph(s, previous) {
-  const pts = newton() ? [0,s.x,previous.x,cubic()?Math.cbrt(2):0] : [s.a,s.b];
+function newtonBounds() {
+  if (!cubic()) return [-9, 9];
+  const root = Math.cbrt(2);
+  const start = states[0].x;
+  const pad = Math.max(0.16, Math.abs(start - root) * 0.3);
+  return [Math.min(start, root) - pad, Math.max(start, root) + pad];
+}
+
+function graph(s) {
+  const pts = newton() ? newtonBounds() : [s.a,s.b];
   let lo = Math.min(...pts), hi = Math.max(...pts);
-  const pad = Math.max((hi-lo)*.18, newton()?.3:1e-12);
+  const pad = newton() ? 0 : Math.max((hi-lo)*.18, 1e-12);
   lo -= pad; hi += pad;
   const low = Math.min(0,f(lo)), high = Math.max(0,f(hi));
   const margin = Math.max((high-low)*.08,1e-14);
@@ -73,8 +82,20 @@ function graph(s, previous) {
   });
   svg += '<polyline points="'+coords.join(" ")+'" fill="none" stroke="#174694" stroke-width="3"/>';
   if (newton()) {
-    if (step) svg += line(previous.x,f(previous.x),s.x,0,"#bb540b")+point(previous.x,f(previous.x),"#bb540b")+line(s.x,0,s.x,f(s.x),"#bb540b","4 4")+point(s.x,0,"#bb540b");
-    svg += point(s.x,f(s.x),"#152c53");
+    svg += '<defs><clipPath id="window"><rect x="58" y="28" width="620" height="280"/></clipPath></defs><g clip-path="url(#window)">';
+    for (let i = 1; i <= step; i++) {
+      const from = states[i-1].x, to = states[i].x;
+      const tangent = x => slope(from) * (x - to);
+      const latest = i === step;
+      const color = latest ? "#a43e08" : "#596a7e";
+      svg += '<g class="tangent" opacity="' + (latest ? 1 : 0.48) + '">'
+        + line(lo,tangent(lo),hi,tangent(hi),color,latest ? "" : "7 4")
+        + point(from,f(from),color) + point(to,0,color)
+        + line(to,0,to,f(to),color,"3 4") + '</g>';
+    }
+    const rootX = X(cubic() ? Math.cbrt(2) : 0), zeroY = Y(0);
+    svg += point(s.x,f(s.x),"#152c53")
+      + '<path transform="translate('+rootX+' '+zeroY+')" d="M0 -7L7 0 0 7 -7 0Z" fill="none" stroke="#006654" stroke-width="2.5"/></g>';
   } else {
     const m = (s.a+s.b)/2;
     svg += line(m,0,m,f(m),"#966218","4 4")+point(m,f(m),"#966218");
@@ -86,7 +107,8 @@ function graph(s, previous) {
 
 function draw() {
   const s = states[step], n = newton(), m = (s.a+s.b)/2;
-  el("guess").hidden = !n;
+  for (const id of ["guess","step-setting","run","newton-guide","sequence"]) el(id).hidden = !n;
+  el("bisect-guide").hidden = n;
   document.querySelectorAll(".bounds").forEach(e => e.hidden = n);
   el("next").hidden = !n;
   el("left").hidden = el("right").hidden = n;
@@ -96,7 +118,7 @@ function draw() {
   el("count").textContent = step;
   el("xval").textContent = el("x").value;
   const reason = stopReason(s);
-  for (const id of ["next","left","right"]) el(id).disabled = Boolean(reason);
+  for (const id of ["next","run","left","right"]) el(id).disabled = Boolean(reason);
   const validBounds = [s.a,s.b].every(Number.isFinite) && s.a<s.b && Math.max(Math.abs(s.a),Math.abs(s.b))<=10;
   el("bracket-view").hidden = n || !validBounds;
   if (!n && validBounds) {
@@ -107,16 +129,39 @@ function draw() {
     el("fraction").textContent = "Remaining width = " + fmt(s.b - s.a) + " of the original " + fmt(width) + ".";
   }
   let description = "";
-  if (n) description = "x"+step+" = "+fmt(s.x)+"   ·   f(x) = "+fmt(f(s.x));
+  if (n) {
+    const [lo, hi] = newtonBounds();
+    const outside = s.x < lo || s.x > hi;
+    description = "Step " + step + " · Current guess = " + fmt(s.x) + " · f(pₙ) = " + fmt(f(s.x));
+    if (outside) description += " · This guess is outside the fixed window.";
+    el("sequence").textContent = "Guesses from p₀ through step " + step + ": " + states.slice(0,step+1).map(state => fmt(state.x)).join(" → ");
+  }
   else if (validBounds) description = "a = "+fmt(s.a)+", m = "+fmt(m)+", b = "+fmt(s.b)+"   ·   f(a) = "+fmt(f(s.a))+", f(m) = "+fmt(f(m))+", f(b) = "+fmt(f(s.b))+"   ·   width = "+fmt(s.b-s.a);
   el("readout").textContent = [description,reason].filter(Boolean).join("   ·   ");
-  if (n || validBounds) graph(s,states[Math.max(0,step-1)]);
+  if (n || validBounds) graph(s);
   else el("plot").replaceChildren();
 }
 el("fn").onchange = () => {
   el("x").value = 1; el("a").value = cubic()?1:-1; el("b").value = 2; restart();
 };
 el("method").onchange = restart;
+el("steps").onchange = () => {
+  const limit = Number(el("steps").value);
+  states = states.slice(0, limit + 1);
+  step = Math.min(step, limit);
+  el("feedback").textContent = "";
+  draw();
+};
+el("run").onclick = () => {
+  while (!stopReason(states[step])) advance();
+};
+el("example").onclick = () => {
+  el("method").value = "newton";
+  el("fn").value = "cubeRoot";
+  el("steps").value = 3;
+  el("fn").onchange();
+  el("next").focus();
+};
 for (const id of ["x","a","b"]) el(id).oninput = restart;
 el("history").oninput = () => {step = Number(el("history").value); el("feedback").textContent = ""; draw();};
 for (const id of ["next","left","right"]) el(id).onclick = () => advance(id);
