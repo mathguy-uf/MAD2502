@@ -90,6 +90,7 @@ function draw() {
   document.querySelectorAll(".bounds").forEach(e => e.hidden = n);
   el("next").hidden = !n;
   el("left").hidden = el("right").hidden = n;
+  el("history").disabled = states.length === 1;
   el("history").max = states.length-1;
   el("history").value = step;
   el("count").textContent = step;
@@ -97,6 +98,14 @@ function draw() {
   const reason = stopReason(s);
   for (const id of ["next","left","right"]) el(id).disabled = Boolean(reason);
   const validBounds = [s.a,s.b].every(Number.isFinite) && s.a<s.b && Math.max(Math.abs(s.a),Math.abs(s.b))<=10;
+  el("bracket-view").hidden = n || !validBounds;
+  if (!n && validBounds) {
+    const original = states[0];
+    const width = original.b - original.a;
+    el("retained").style.left = (100 * (s.a - original.a) / width) + "%";
+    el("retained").style.width = (100 * (s.b - s.a) / width) + "%";
+    el("fraction").textContent = "Remaining width = " + fmt(s.b - s.a) + " of the original " + fmt(width) + ".";
+  }
   let description = "";
   if (n) description = "x"+step+" = "+fmt(s.x)+"   ·   f(x) = "+fmt(f(s.x));
   else if (validBounds) description = "a = "+fmt(s.a)+", m = "+fmt(m)+", b = "+fmt(s.b)+"   ·   f(a) = "+fmt(f(s.a))+", f(m) = "+fmt(f(m))+", f(b) = "+fmt(f(s.b))+"   ·   width = "+fmt(s.b-s.a);

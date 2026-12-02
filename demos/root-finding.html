@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Newton &amp; bisection · MAD 2502</title><link rel="stylesheet" href="lab.css"><script src="root-finding.js" defer></script></head>
 <body><main>
-<a href="../index.html#lectures">← MAD 2502 lectures</a>
-<header><small>CHAPTER 19 · ROOT FINDING</small><h1>Newton &amp; bisection</h1><p>Follow a tangent or narrow a bracket. Where will the next approximation land?</p></header>
+<nav aria-label="Course links"><a href="../index.html#practice">← Interactive practice</a><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb">Chapter 19 lesson · Root finding</a></nav>
+<header><small>CHAPTER 19 · ROOT FINDING</small><h1>Newton &amp; bisection</h1><p>For Newton’s method, choose a starting guess and press Next tangent. The orange line meets the x-axis at the next guess, x − f(x)/f′(x). For bisection, keep the half whose endpoints have opposite signs.</p></header>
 <section class="controls" aria-label="Experiment settings">
 <label>Function <select id="fn"><option value="cubic">x³ − 2</option><option value="cubeRoot">∛x</option></select></label>
 <label>Method <select id="method"><option value="newton">Newton</option><option value="bisect">Bisection</option></select></label>
@@ -11,8 +11,8 @@
 <label class="bounds" hidden>Right endpoint <input id="b" type="number" min="-10" max="10" step="any" value="2"></label>
 </section>
 <svg id="plot" viewBox="0 0 720 360" role="img" aria-label="Function graph and current iteration. Numerical values follow."></svg>
-<p id="readout"></p><div class="actions"><button id="next">Next tangent</button><button id="left" hidden>Keep left half</button><button id="right" hidden>Keep right half</button><button id="reset">Restart</button></div>
+<div id="bracket-view" hidden><strong>Bracket within the original interval</strong><div id="track" aria-hidden="true"><div id="retained"></div></div><span id="fraction"></span></div><p id="readout" class="result"></p><div class="actions"><button id="next">Next tangent</button><button id="left" hidden>Keep left half</button><button id="right" hidden>Keep right half</button><button id="reset">Restart</button></div>
 <p id="feedback" role="status"></p>
 <label>Review iteration <output id="count">0</output><input id="history" type="range" min="0" max="0" value="0"></label>
-<p><a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb">Return to the Python notebook →</a></p>
+<p>After taking a step, move Review iteration to revisit it. Try ∛x starting at 1. Does following the tangent bring you closer to zero?</p>
 </main></body></html>

@@ -1,4 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Explore floating-point spacing · MAD 2502</title><link rel="stylesheet" href="lab.css"><script defer src="float-spacing.js"></script></head>
-<body><main><a href="../index.html#lectures">← MAD 2502 lectures</a><header><small>CHAPTER 9</small><h1>Explore floating-point spacing</h1><p>Choose an exponent. How far apart are adjacent binary64 values immediately above 2ᵉ?</p></header><label>Exponent e <input id="slider" type="range" min="-60" max="60" step="1" value="52"></label>
-<p id="values" aria-live="polite"></p><svg id="plot" viewBox="0 0 600 260" role="img" aria-label="Explore floating-point spacing. Values are provided above."></svg></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore floating-point spacing · MAD 2502</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="float-spacing.js"></script>
+</head>
+<body><main>
+  <nav aria-label="Course links"><a href="../index.html#practice">← Interactive practice</a>
+    <a href="https://github.com/mathguy-uf/MAD2502/blob/main/lectures/09_floating_point.ipynb">Chapter 9 lesson · Floating-point arithmetic</a></nav>
+  <header><h1>Explore floating-point spacing</h1>
+    <p>Near 2<sup>52</sup>, consecutive binary64 numbers are one unit apart. Move the exponent one step. What happens to the distance between dots?</p></header>
+  <label for="slider">Exponent <i>e</i> = <output id="exponent" for="slider">52</output></label>
+  <input id="slider" type="range" min="51" max="54" step="1" value="52">
+  <p id="values" class="result" aria-live="polite"></p>
+  <figure><figcaption>Distance to the right of x = 2<sup>e</sup></figcaption>
+    <div id="ruler" aria-hidden="true"><div id="dots"></div><div id="bracket"></div>
+      <div class="ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div></div>
+    <p>Each dot is a representable number. The left dot is x. The bracket spans one gap. The ruler always covers eight units, so you can compare distances across settings.</p>
+  </figure>
+  <p id="addition"></p>
+  <h2>Where the gap comes from</h2>
+  <p>A normal binary64 number has the form</p>
+  <p class="formula"><i>x</i> = (−1)<sup>s</sup> × (1 + <i>k</i>/2<sup>52</sup>) × 2<sup>e</sup>.</p>
+  <p>The sign bit <i>s</i> is 0 or 1. The 52 fraction bits store an integer <i>k</i> from 0 to 2<sup>52</sup> − 1. The leading 1 is implicit. The unbiased exponent <i>e</i> ranges from −1022 to 1023.</p>
+  <p>For the positive numbers in [2<sup>e</sup>, 2<sup>e+1</sup>), increase <i>k</i> by one. The fraction increases by 2<sup>−52</sup>, so the number increases by <strong>Δ = 2<sup>e−52</sup></strong>. Raising the exponent by one doubles every gap in that interval.</p>
+</main></body></html>
