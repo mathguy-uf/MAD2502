@@ -209,7 +209,7 @@ python -m venv .venv
 Activate it with the command appropriate to your operating system:
 
 - macOS/Linux: `source .venv/bin/activate`
-- Windows PowerShell: ` .\.venv\Scripts\Activate.ps1` (omit the leading space; if policy blocks activation, use the environment's Python directly rather than disabling security policy).
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1` (if policy blocks activation, use the environment's Python directly rather than disabling security policy).
 
 Then run `python -m pip install -r requirements.txt` and `python -m jupyterlab`. A notebook kernel must use the environment where packages are installed. If necessary, register it with `python -m ipykernel install --user --name mad2502 --display-name "Python (MAD 2502)"` and choose that kernel. In a notebook, `import sys; print(sys.executable)` shows the interpreter. IPython's `%pip install package_name` installs into the current kernel environment. Restart the kernel if needed. A notebook may have saved output that is stale; Restart and Run All checks whether its cells actually reproduce the result.
 
