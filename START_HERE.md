@@ -178,3 +178,93 @@ That file should remain ignored by Git and should not be committed to a public r
 
 [Return to the MAD 2502 course website](https://mathguy-uf.github.io/MAD2502/)
 
+---
+
+# A self-contained Git, GitHub and Python environment lesson
+
+## 1. The tools are different
+
+Git is a version-control program: it records changes to files on your computer. GitHub is an online service that hosts Git repositories. A repository is a project plus its recorded history. Jupyter is an interface for editing and running notebooks; the kernel is the Python process that executes the code. You can use GitHub without running Python, and run Python without using GitHub.
+
+A working directory is where your current files live. Git's staging area selects changes for the next commit. A commit is a recorded snapshot with a message. A branch is a movable name for a line of commits; main is usually the principal branch. A remote is another copy of the repository (commonly origin). A clone copies the history and configures the remote; downloading a ZIP copies files but not their history.
+
+## 2. Set up your tools and check your environment
+
+Use a terminal (PowerShell on Windows). Install Git and Python from their official sites if needed. Run:
+
+```bash
+git --version
+python --version
+python -m pip --version
+```
+
+On some systems use python3 instead of python (or py on Windows). Use the same interpreter consistently. If a command is not found, install the tool or correct your PATH; do not type shell commands into a Python cell.
+
+A virtual environment keeps dependencies for this course separate from other projects. From the cloned course folder, run:
+
+```bash
+python -m venv .venv
+```
+
+Activate it with the command appropriate to your operating system:
+
+- macOS/Linux: `source .venv/bin/activate`
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1` (if policy blocks activation, use the environment's Python directly rather than disabling security policy).
+
+Then run `python -m pip install -r requirements.txt` and `python -m jupyterlab`. A notebook kernel must use the environment where packages are installed. If necessary, register it with `python -m ipykernel install --user --name mad2502 --display-name "Python (MAD 2502)"` and choose that kernel. In a notebook, `import sys; print(sys.executable)` shows the interpreter. IPython's `%pip install package_name` installs into the current kernel environment. Restart the kernel if needed. A notebook may have saved output that is stale; Restart and Run All checks whether its cells actually reproduce the result.
+
+## 3. Practice Git locally: no account or network required
+
+Create a new folder outside your course repository and open it in the terminal.
+
+```bash
+mkdir git-practice
+cd git-practice
+git init
+git status
+```
+
+Using a text editor, create a file called notes.txt containing the sentence "My first experiment." Save it. Predict what git status will say. It should list notes.txt as untracked. Then:
+
+```bash
+git add notes.txt
+git diff --staged
+git commit -m "Record first experiment"
+git log --oneline
+```
+
+If Git asks for your identity, configure it locally in this practice repository with git config user.name and git config user.email using your chosen name and email (a GitHub no-reply address is an option). This labels commits; it does not authenticate you to GitHub.
+
+Edit notes.txt and add a second sentence. Run git diff and git status. The change is not in a commit yet. Stage and commit it. Run git log --oneline again. You should now have two commits. This demonstrates the difference between saving a file, staging a change, and recording a checkpoint.
+
+## 4. Branches and remote collaboration
+
+A branch lets you experiment without immediately changing main. In the practice repository run `git switch -c experiment`, edit notes.txt, then stage and commit the change. Run `git branch` to see the active branch and `git log --oneline` to see its history. Switch back to the original branch (use its actual name from git branch); the original committed file reappears. Switch back to experiment to see your new version.
+
+On GitHub a pull request proposes merging one branch into another. It is not the same thing as git pull, which incorporates changes from a remote into your local branch. Review the diff, run the code, and merge only when appropriate. A public repository can be read without a login, but writing to a shared remote requires an authorized account and authentication. GitHub does not accept your account password for Git HTTPS operations; use an approved credential manager, GitHub CLI, or SSH following the official docs. Never share tokens.
+
+## 5. Common errors
+
+| Symptom | Diagnose first | Safe response |
+|---|---|---|
+| not a git repository | pwd, git status | cd into the cloned folder |
+| nothing to commit | git status, git diff | save your file and stage the intended change |
+| rejected push | git status, read the error | coordinate with teammates; integrate remote changes before pushing |
+| merge conflict | git status | inspect affected files; resolve with your team or abort the merge if appropriate |
+| ModuleNotFoundError | sys.executable | install into the correct environment |
+| FileNotFoundError | Path.cwd(), Path.exists() | correct the relative path, not the dataset |
+| unexpected notebook results | restart and Run All | remove hidden dependencies |
+
+Never use force push or destructive reset merely to silence an error. Back up your work and ask for help if unsure. Keep .venv/, .env, my_api_info.py, and generated temporary files out of commits with .gitignore. A .gitignore rule does not erase already tracked files or previous commits. Rotate exposed credentials immediately.
+
+**Practice:** Explain clone versus pull; commit versus push; Git versus GitHub; and kernel versus notebook. Which command shows a changed but unstaged file? (git diff; git status summarizes it.) What happens to a local commit before it is pushed? (It is recorded locally, not yet shared.)
+
+## References
+
+- [Git book: getting started](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+- [GitHub Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+- [GitHub authentication](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github)
+- [Python virtual environments](https://docs.python.org/3/tutorial/venv.html)
+- [Python packaging tutorial](https://packaging.python.org/en/latest/tutorials/installing-packages/)
+- [JupyterLab documentation](https://jupyterlab.readthedocs.io/en/stable/)
+- [GitHub: removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
