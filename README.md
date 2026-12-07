@@ -53,23 +53,7 @@ Student-facing notebooks use the same three options as MAD 4401:
 2. **Run in Colab** — execute and change a notebook in Google Colab.
 3. **Launch Binder** — open the repository in a temporary JupyterLab environment.
 
-For repeated local use, clone the repository once:
-
-```bash
-cd Documents
-git clone https://github.com/mathguy-uf/MAD2502.git
-cd MAD2502
-python -m pip install -r requirements.txt
-jupyter lab
-```
-
-Later:
-
-```bash
-cd Documents/MAD2502
-git pull
-jupyter lab
-```
+For repeated local use, follow the [local Python and JupyterLab setup](START_HERE.md#first-time-only).
 
 ## Important
 
