@@ -33,29 +33,44 @@ You normally do **not** need `git push` for the instructor's course repository.
 
 ## First time only
 
-Open Terminal on macOS/Linux or PowerShell/Terminal on Windows.
+For local use, install Git and Python 3.11 or newer. Open Terminal on macOS/Linux or PowerShell on Windows. In the folder where you want to keep the course, run:
 
-Choose where you want the course folder to live. For example:
-
-```bash
-cd Documents
+```text
 git clone https://github.com/mathguy-uf/MAD2502.git
 cd MAD2502
-python -m pip install -r requirements.txt
-jupyter lab
 ```
 
-The `git clone` command creates a new folder named `MAD2502` containing the course materials.
+Create a course-only virtual environment named `.venv`, then use its Python to install the packages and open JupyterLab. Run **only** the block for your operating system. You do not need to activate the environment.
+
+**macOS and Linux**
+
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m jupyterlab
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+If Windows does not recognize `py` but `python --version` shows Python 3.11 or newer, use `python -m venv .venv` for the first line instead.
+
+**Already using Anaconda?** Use a separate course environment instead of the `.venv` instructions above. In a Conda-enabled terminal, run `conda create -n mad2502 python=3.12 pip`, then `conda activate mad2502`. From the course folder, run `python -m pip install -r requirements.txt` and `python -m jupyterlab` in that activated environment.
 
 ## Later course sessions
 
-Once you have cloned the repository, do **not** clone it again. Move into the existing folder and pull the newest version:
+Return to your existing `MAD2502` folder and run `git pull`. Do not clone the repository again. Open JupyterLab with the same Python you used above:
 
-```bash
-cd Documents/MAD2502
-git pull
-jupyter lab
-```
+- macOS and Linux: `./.venv/bin/python -m jupyterlab`
+- Windows PowerShell: `.\.venv\Scripts\python.exe -m jupyterlab`
+- Anaconda: `conda activate mad2502`, then `python -m jupyterlab`
+
+If the requirements file changes, rerun the matching install command. If an operating-system Python upgrade breaks your `.venv`, rename the old `.venv` folder and run the first-time environment commands again from the course folder using the new Python. Your notebooks are outside `.venv` and do not need to change.
 
 ## Useful terminal commands
 
@@ -68,8 +83,8 @@ jupyter lab
 | `git clone URL` | Makes the first local copy of a repository. |
 | `git pull` | Downloads new course changes into your existing copy. |
 | `git status` | Shows files you have changed locally. |
-| `jupyter lab` | Opens JupyterLab. |
-| `python -m pip install package_name` | Installs a Python package into the selected Python environment. |
+| `-m jupyterlab` | Opens JupyterLab when run with the course Python. |
+| `-m pip install package_name` | Installs a package when run with the course Python. |
 
 ## A common Git problem: you changed the instructor notebook
 
@@ -147,7 +162,7 @@ import sys
 print(sys.executable)
 ```
 
-This is useful when you installed a package but the notebook still says it cannot find it.
+If a notebook says it cannot find a package you installed, check that this path is inside your course environment (`.venv` or the `mad2502` Conda environment). If not, switch to that environment’s Python kernel or reopen JupyterLab with the course Python.
 
 ## Check your current folder
 
