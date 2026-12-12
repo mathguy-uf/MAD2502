@@ -17,4 +17,6 @@ Include:
 
 You do not need to force a regression, classification model, simulation, or optimization method into this checkpoint. Use a method appropriate to the question and your current progress. A changed direction or unsuccessful attempt is acceptable when you show genuine work and explain the evidence.
 
+One way to show progress is to bring a comparison. You might show the dates covered by a download and an API, or a table of row counts and means under two [cleaning rules](19_cleaning_data.md). Explain what each teammate tried, what changed, and which branch of the [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) you will follow next.
+
 Keep notes using **question → action → evidence → next step**. Those notes will help you write the [final report](08_final_report.md).

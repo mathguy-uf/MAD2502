@@ -4,76 +4,78 @@ title: The Research Tree
 permalink: /capstone/06_research_tree.html
 ---
 
-# The Research Tree: Mistakes, Detours, and Decisions
+# How the research tree grows
 
-[← Project Journal](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/05_project_journal.md) · [Next: Interpretation →](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/07_interpreting_results.md)
+[← Project Journal](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/05_project_journal.md) · [Cleaning data](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/19_cleaning_data.md) · [Next: Interpretation →](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/07_interpreting_results.md)
 
-## The primary source paper is the root
+**Start at the bottom and read upward.** Your primary source paper is the root. A question grows from it. Each time you encounter a choice, try a small test that helps you decide which branch to follow. Teammates can explore different branches at the same time.
 
-**What did you read that made you want to ask this question?** Begin your tree with the original research paper that supplied a finding, method, figure, or open question. Name the authors and title. Point to the specific part you used. Explain what you decided to reproduce, test, or extend.
+[![Read upward from a cited paper to a question. Explore a download, an API or another source. Compare cleaning choices, test models and related questions, then bring the evidence together.](research_tree.svg)](research_tree.svg)
 
-Cite the paper in your introduction or background **where you use the idea**. Refer to it again when you adapt a method or compare results. Include its full entry in Works Cited. If a separate dataset or API supplied the observations, cite that source too. Readers need to know both where the idea came from and where the numbers came from.
+[Open the full-size tree to zoom in](research_tree.svg)
 
-### From a published figure to your own question
+## 1. Begin with the primary paper
 
-1. **Root.** In “Graphs in Statistical Analysis,” F. J. Anscombe shows four datasets with nearly identical regression results but strikingly different scatterplots (17–18).
-2. **Our question.** Would looking at the largest absolute prediction error help distinguish the four datasets?
-3. **First branch.** Use the same rounded line, `y = 3 + 0.5x`, for each set (Anscombe 17). For each point, compute the distance in the vertical direction between the observed and predicted values. Keep the largest distance in each set.
-4. **Another branch.** Mark the point with the largest error on each scatterplot. Compare what you can see in the plots with what you can tell from four numbers alone.
+Which result, assumption, figure, or method made you curious? Read the original paper. Cite it where you introduce the idea and include its full entry in Works Cited. Refer to it again when you adapt a method or compare findings. Cite a separate data source if you obtained the observations elsewhere.
 
-**Check one point by hand.** The first point in set I is `(10, 8.04)` (Anscombe 18). The line predicts `3 + 0.5 * 10 = 8`, so the absolute error is `0.04`. Use that calculation to check your Python code before processing all four sets.
+Try completing this sentence together.
 
-The paper supplies the starting comparison. The question about the largest error is the team's proposed extension. Even if you abandon that calculation, the paper still belongs at the root. Explain what led you to another branch.
+> The authors found **[result]** using **[method]** **[in-text citation]**. We want to know whether the same pattern holds when we change **[one condition]**. To check, we need **[specific fields and coverage]**.
 
-**Works Cited**
+The [MLA guide](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/17_mla_style.md) shows how to connect a published finding to your own question.
 
-Anscombe, F. J. “Graphs in Statistical Analysis.” *The American Statistician*, vol. 27, no. 1, Feb. 1973, pp. 17–21, https://doi.org/10.1080/00031305.1973.10478966.
+## 2. Make progress with the data you can get
 
-See [MLA style and in-text citations](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/17_mla_style.md) for the connection between the page numbers and the full entry.
+Suppose you want to know whether a pattern still holds in recent months. A downloadable CSV opens immediately. The API, a way for Python to request selected records from a service, takes longer to learn. **What can you learn from the file today?**
 
-## How a project branches
+| Branch | Small test | What to do with the evidence |
+| --- | --- | --- |
+| Download the file | Inspect the columns, check the latest observation date, and plot a small sample. | If the file covers the question, keep using it. If it ends too early, keep the working code and label the plot as preliminary. |
+| Try the API | Request one short period that overlaps the file and one recent period. Check for missing pages of results. | Compare matching records, units, and dates. Switch if the API supplies the coverage you need and you can explain any discrepancies. |
+| Try another source | Look up a missing variable and check its definition. | If it measures something different, revise the question or seek better data. |
 
-Your team may:
+These branches can reconnect. A teammate can work on the first graph while another tests a small API request. If each source can produce a table with the same columns and units, both can use the same plotting function.
 
-- investigate a source;
-- try a dataset;
-- discover that an important variable is missing;
-- change or narrow the question;
-- try a method;
-- get an error;
-- clean the data differently;
-- abandon an approach;
-- find a useful result and follow that branch farther.
+## 3. Let the evidence change your question
 
-Those branches are not embarrassing leftovers. They are often the evidence that explains why the final project is reasonable.
+Imagine the file ends in June and you need observations through September. Test the API before assuming it is more current. If the API includes September, check an overlapping week in June before switching. If both sources end in June, consider asking **“Did the pattern hold during the first half of the year?”** State why the time window changed.
 
-## Think of the project as a tree
+If one source reports daily totals and the other reports individual events, decide how to make the units comparable. Avoid appending overlapping rows twice. Keep a dated copy when permitted, record the query and filters, and preserve the earlier result for comparison.
 
-![A primary paper leads to a question, data checks, revisions, and two possible methods.](research_tree.svg)
+## 4. Compare two cleaning decisions
 
-In the diagram, a team develops a question from a cited primary paper and investigates a data source. The first dataset is missing a needed variable, so the team revises the question and tries another source. Later, an error reveals a cleaning problem. A complicated method is attempted but abandoned because the evidence does not justify it. A simpler comparison produces a useful result, which the team interprets with appropriate limitations.
+Start from the same unchanged records. Suppose a measurement has a warning flag and its accuracy is uncertain. One teammate keeps it. Another temporarily sets it aside. Both calculate the same statistic and record the number of observations used.
 
-## A failed attempt is not automatically a failed project
+In the [fictional data cleaning exercise](https://github.com/mathguy-uf/MAD2502/blob/main/capstone/19_cleaning_data.md), keeping the flagged value puts one group 2 mm ahead. Setting it aside puts that group 2 mm behind. The reversal tells you where to investigate. Check the flag's definition and report the uncertainty if you cannot resolve it.
 
-A failed experiment, computation, dataset, or method can still strengthen the project when you do five things:
+## 5. Explore different models and questions together
 
-1. **Clearly describe what failed.** State what you expected and what actually happened.
-2. **Investigate why.** Check the code, data, assumptions, documentation, sample size, missingness, or method.
-3. **Provide evidence.** Show the error message, missing variable, diagnostic plot, row counts, comparison, or other evidence that supports your explanation.
-4. **Explain what you learned.** Describe how the failed attempt changed your understanding of the question or data.
-5. **Avoid unsupported conclusions.** Do not claim that a method “proved” something merely because another approach failed.
+Agree on a data version and write down what one row represents. Then divide a **question** into small investigations. These are options. Use the branches that help answer your question.
 
-Use this pattern in your journal and report:
+| Parallel branch | What a teammate might try | What to bring back |
+| --- | --- | --- |
+| Simple baseline | Predict the training-set mean for every test observation. | A first error value that another method should improve on. |
+| Another model | Fit a line using a relevant variable. | The error on the same test rows, in the same units, plus a plot showing where the line misses. |
+| Related question | Does the overall pattern also hold within each group or time period? | A graph with group sizes and an explanation of any exceptions. |
+| Independent check | Recompute a small result by hand or reproduce a teammate's figure from the original file. | The expected and actual results, including any mismatch. |
 
-**What we tried → What happened → Evidence → What we learned → What we changed**
+For prediction, agree on the training and test rows and an error measure before comparing methods. For example, if the baseline's average absolute error is 3.0 units and the line's is 3.4 on those same rows, the baseline did better on that test. A more complicated model still taught you something. For a descriptive project, compare summaries or plots instead.
 
-Example:
+If two teammates changed both the cleaning rule and the method, you cannot tell which change caused a difference. Rerun both methods on the same data, then hold the method fixed and vary the cleaning rule.
 
-> We planned to compare attendance using Source A. After loading the data, we found that the source did not include attendance. The column list and documentation confirmed that no equivalent measure was available. We therefore switched to Source B and recorded that the new source covered a different population and time period.
+## Bring the branches back together
 
-That is legitimate research progress.
+At your next meeting, ask each teammate to show **one result, one decision it affected, and one question that remains**. Decide which branches to combine, keep separate, pause, or pursue. You do not need to try every method on this page.
 
-## When code fails
+A useful journal entry might read like this.
+
+> The download ended in June. We used it to test our monthly graph while we checked the API. The first API request returned fewer June records because we had retrieved only the first page. After loading every page, the overlapping counts matched. We used the API for July through September and kept the June comparison as a check.
+
+## When a branch stalls
+
+Record what you expected, what happened, the evidence you checked, what you learned, and what you tried next. A failed attempt can explain a good decision.
+
+### When code fails
 
 Treat an error as information.
 
@@ -87,7 +89,7 @@ Ask:
 
 Record a meaningful discovery in the journal. You do not need to preserve every typo.
 
-## When the analysis fails even though the code runs
+### When the analysis fails even though the code runs
 
 Sometimes the program runs but the analysis is still inappropriate.
 
@@ -117,7 +119,7 @@ The final report should document the **larger research tree**. Include meaningfu
 
 Do not turn the report into a diary of every typo. Include the branches that explain important decisions.
 
-The report should make the project honest and reproducible: a reader should understand not only what you finally did, but why you ended up doing it.
+A reader should be able to reproduce your final approach and understand why you chose it.
 
 ## Presentation: follow one clean path
 
@@ -141,9 +143,9 @@ Draw your current project tree using boxes, arrows, or indented bullet points. M
 - the primary paper with a citation and the idea you took from it;
 - your original question and how it grew from that idea;
 - sources/datasets tried;
-- one important mistake or failed attempt;
-- a decision caused by evidence;
-- the branch you are following now;
+- a decision you changed after checking the evidence;
+- what different teammates tried and where their work came together;
+- a cleaning choice and what changed when you tested another rule, if relevant;
 - the result that currently best answers the question.
 
 Then write:

@@ -45,7 +45,7 @@ print(data.isna().sum())
 display(data.head())
 ```
 
-Write down what one row represents.
+Write down what one row represents. Keep the raw file unchanged. If you find missing values, repeated IDs, or inconsistent units, try [Cleaning data with pandas](19_cleaning_data.md) before calculating your first summary.
 
 ## Step 3: choose one simple question
 
@@ -127,4 +127,3 @@ Ideally, your team should be able to show:
 7. the next question you plan to investigate.
 
 That is enough to demonstrate real progress.
-

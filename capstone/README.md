@@ -18,8 +18,9 @@ Submit **one ZIP per group** containing the Python code, README, necessary ancil
 
 Your paper documents the full investigation. Your presentation demonstrates what works. For each main result, connect a **claim, an independent check, actual evidence, and a limitation**. Cite a main source and verify important claims beyond an AI answer or social-media feed.
 
-## Code and writing guides
+## Data, code, and writing guides
 
+- **[Cleaning data with pandas](19_cleaning_data.md)** — Inspect missing values, duplicates, and warning flags. [Try the notebook](19_cleaning_data.ipynb) to see when a conclusion reverses.
 - **[Python comments and docstrings](16_python_comments.md)** — Decide where to put a # comment and what to explain inside a function.
 - **[MLA style and in-text citations](17_mla_style.md)** — Replace a pasted link with a short citation and a matching Works Cited entry.
 - **[Document AI assistance in code](18_ai_assistance.md)** — Show the prompt, the suggestion, your changes, and how you tested them.
@@ -37,7 +38,7 @@ Follow these steps in order. It is normal to move backward when the data teach y
 | **5** | Get one small Python result early | [First Python Result](03_first_python_result.md) | Data loaded, inspected, and one useful result |
 | **6** | Choose a reasonable analysis | [Analysis Menu](04_analysis_menu.md) | A method that matches the question |
 | **7** | Keep a project journal | [Project Journal](05_project_journal.md) | A short entry after every work session |
-| **8** | Handle mistakes and failed attempts | [Research Tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) | A cited primary paper, the question it inspired, and a record of what changed |
+| **8** | Explore alternatives and learn from failed attempts | [Research Tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) | A cited primary paper, the question it inspired, and a record of what changed |
 | **9** | Interpret without overclaiming | [Responsible Interpretation](07_interpreting_results.md) | A claim whose strength matches the evidence |
 | **10** | Write the final report | [Final Report](08_final_report.md) | A documented account of the larger research process and final evidence |
 | **11** | Give the presentation | [Presentation](09_presentation.md) | One clean path through the project focused on the strongest evidence |
@@ -89,7 +90,7 @@ Advanced machine learning is **not required**. Do not add a method just because 
 
 The **primary source paper is the root**. Cite it where you introduce the idea you built on, show how it led to your question, and give the full entry in Works Cited. Cite the data you analyzed separately if they came from another source.
 
-Real projects branch. Your team may investigate a source, try a dataset, discover a missing variable, change the question, try a method, get an error, clean the data differently, abandon an approach, and eventually find a useful result.
+Read the tree from the bottom up. Try a download while a teammate checks whether an API offers newer observations. Compare [cleaning choices](19_cleaning_data.md) on the same rows. Then share a data version so teammates can compare models or explore related questions.
 
 That branching process is part of the project, not something to hide.
 
@@ -188,4 +189,3 @@ If Python or data science is still new, use the Applied Data materials:
 The goal is not to memorize commands. The goal is to learn a repeatable process for turning data into evidence.
 
 [← Return to the course website](https://mathguy-uf.github.io/MAD2502/)
-

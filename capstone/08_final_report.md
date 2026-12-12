@@ -30,6 +30,10 @@ Submit the paper **as a PDF inside the group's final ZIP**, alongside code, READ
 
 Do not pad the report with unexplained code, repeated graphs, or a chronological list of every small debugging mistake.
 
+## Explain which choices changed your answer
+
+If you switched from a download to an API, show what the original file lacked and how you checked the overlap. When [cleaning data](19_cleaning_data.md), record counts before and after each important rule and how the rule affected the result. If teammates tried different models, identify what they held constant and how they compared them. Include disagreements or unresolved questions that affect your conclusion.
+
 ## Meaningful failures belong in the report
 
 A failed experiment, dataset, computation, or analysis may strengthen the report when it affected an important decision.
@@ -112,4 +116,3 @@ Before submitting, a teammate should be able to answer yes to all of these:
 - Have all API keys, passwords, and secrets been removed?
 
 Next: [Build the Presentation](09_presentation.md)
-

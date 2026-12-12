@@ -58,6 +58,7 @@ For numerical work, compare with a known solution or examine error as the step s
 - [ ] Match [MLA in-text citations](17_mla_style.md) to Works Cited. Include the primary paper, data, and any outside methods or code used.
 - [ ] Check [comments and docstrings](16_python_comments.md). Can a teammate explain the important decisions and call your functions?
 - [ ] For permitted [AI assistance](18_ai_assistance.md), connect each affected block to the prompt, your edits, and a check of the result.
+- [ ] For [data cleaning](19_cleaning_data.md), account for excluded rows and explain whether a reasonable alternative changes your conclusion.
 - [ ] Show one working result, one independent check supporting it, and one limitation.
 - [ ] Include meaningful failed attempts and team contributions in the paper.
 - [ ] Restart the kernel and **Run All**, or run scripts in the documented order.
