@@ -1,6 +1,17 @@
-<svg width="469pt" height="638pt"
- viewBox="0.00 0.00 469.00 638.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 634)">
+<svg width="469pt" height="692pt" role="img" aria-labelledby="tree-title tree-desc"
+ viewBox="0.00 0.00 469.00 692.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="tree-title">The research tree starts with a primary source paper</title>
+<desc id="tree-desc">The paper leads to a question. A missing variable and a cleaning error prompt revisions. The team compares two methods and interprets the supported result.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 688)">
+<g id="paper" class="node">
+<title>Root of the project</title>
+<rect x="103.5" y="-684" width="256" height="36" rx="10" fill="#123f69" />
+<text text-anchor="middle" x="231.5" y="-661.5" font-family="Helvetica,sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Root: Cite the primary source paper</text>
+</g>
+<g id="paper-question" class="edge">
+<path fill="none" stroke="#315477" d="M231.5,-648V-640"/>
+<polygon fill="#315477" stroke="#315477" points="235,-640 231.5,-630.5 228,-640"/>
+</g>
 <!-- Q -->
 <g id="node1" class="node">
 <title>Q</title>
@@ -11,7 +22,7 @@
 <g id="node2" class="node">
 <title>A</title>
 <path fill="#f1f5fb" stroke="#315477" d="M295.5,-576C295.5,-576 167.5,-576 167.5,-576 161.5,-576 155.5,-570 155.5,-564 155.5,-564 155.5,-552 155.5,-552 155.5,-546 161.5,-540 167.5,-540 167.5,-540 295.5,-540 295.5,-540 301.5,-540 307.5,-546 307.5,-552 307.5,-552 307.5,-564 307.5,-564 307.5,-570 301.5,-576 295.5,-576"/>
-<text text-anchor="middle" x="231.5" y="-554.6" font-family="Helvetica,sans-Serif" font-size="13.00">Investigate source A</text>
+<text text-anchor="middle" x="231.5" y="-554.6" font-family="Helvetica,sans-Serif" font-size="13.00">Inspect data source A</text>
 </g>
 <!-- Q&#45;&gt;A -->
 <g id="edge1" class="edge">

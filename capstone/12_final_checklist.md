@@ -47,7 +47,7 @@ For numerical work, compare with a known solution or examine error as the step s
 
 ## Sources, research notes, and AI assistance
 
-- Identify an **anchor source**: the original dataset, research paper, or documentation central to your work. Record its author/provider, title, URL or DOI, and access date where appropriate. API documentation explains an interface; also cite the origin and meaning of the data.
+- Cite the **primary paper** at the root of your [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) and explain how it shaped the question. Identify the source of the observations separately if needed. Record its author/provider, title, URL or DOI, and access date where appropriate. API documentation explains an interface; also cite the origin and meaning of the data.
 - Keep brief research-log entries: **question → action → evidence → next step**. Preserve important failed attempts and decisions for the paper.
 - Verify important facts, calculations, and citations using original sources and independent checks. Repeated claims in an AI answer or social-media feed are not verification. Look for counterexamples and evidence that could change your conclusion.
 - Follow the course AI-use rules and document assistance as required. You must be able to explain and verify the code and results you submit.
@@ -55,7 +55,9 @@ For numerical work, compare with a known solution or examine error as the step s
 
 ## Before you submit
 
-- [ ] Cite the main source and any outside methods or code used.
+- [ ] Match [MLA in-text citations](17_mla_style.md) to Works Cited. Include the primary paper, data, and any outside methods or code used.
+- [ ] Check [comments and docstrings](16_python_comments.md). Can a teammate explain the important decisions and call your functions?
+- [ ] For permitted [AI assistance](18_ai_assistance.md), connect each affected block to the prompt, your edits, and a check of the result.
 - [ ] Show one working result, one independent check supporting it, and one limitation.
 - [ ] Include meaningful failed attempts and team contributions in the paper.
 - [ ] Restart the kernel and **Run All**, or run scripts in the documented order.
