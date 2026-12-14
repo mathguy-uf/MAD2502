@@ -30,7 +30,7 @@ Decision:
 Next step:
 ```
 
-Keep the labels exactly this simple. Short entries are fine.
+Short entries are fine. Under “Code/data/source used,” record the primary paper and the page or figure that shaped your question. For permitted AI help, use a label such as A1 in your code and journal. Record the prompt, what you used or changed, and how you checked it. See the [worked example of a code note and journal entry](18_ai_assistance.md).
 
 ## Fictional example
 

@@ -4,6 +4,8 @@
 
 By the end of Update 1, your team should be able to say **what you will investigate, where the evidence will come from, and why that source can support your question**. Commit to a question narrow enough to start working on in Python. You can revise it when the evidence gives you a reason.
 
+Start your [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html) with the **primary source paper**. Record the authors, title, and the page, table, or figure that gave you an idea. Write one sentence connecting it to your question. If you use a different dataset or API, identify that source too. Keep the direct link in your notes for the [Works Cited entry](17_mla_style.md).
+
 ## What to show
 
 1. **State your working question.** What will you count, compare, reproduce, or test? Name the population, time period, or mathematical case when it matters.

@@ -30,6 +30,10 @@ Submit the paper **as a PDF inside the group's final ZIP**, alongside code, READ
 
 Do not pad the report with unexplained code, repeated graphs, or a chronological list of every small debugging mistake.
 
+## Explain which choices changed your answer
+
+If you switched from a download to an API, show what the original file lacked and how you checked the overlap. When [cleaning data](19_cleaning_data.md), record counts before and after each important rule and how the rule affected the result. If teammates tried different models, identify what they held constant and how they compared them. Include disagreements or unresolved questions that affect your conclusion.
+
 ## Meaningful failures belong in the report
 
 A failed experiment, dataset, computation, or analysis may strengthen the report when it affected an important decision.
@@ -61,7 +65,9 @@ A figure is not complete until the report explains its main takeaway and its lim
 
 ## Cite sources where they are used
 
-Identify the **main source** anchoring the project: an original dataset, research paper, or official documentation. Record the author/provider, title, URL or DOI, and access date as appropriate. Explain what the source supports. Verify that a cited reference exists and says what you claim; an AI-generated citation is not evidence by itself.
+Begin with the **primary source paper** at the root of your [research tree](https://mathguy-uf.github.io/MAD2502/capstone/06_research_tree.html). Explain which finding, method, or question led to your project. Cite that idea in the paragraph where it appears. Give separate credit to the data provider and documentation when those sources differ.
+
+Use a short MLA citation such as **(Anscombe 18)** in the sentence. Put the DOI or web address in the full Works Cited entry. See [MLA paper setup, sample paragraphs, and matching entries](17_mla_style.md). Open each source and check that it supports the claim.
 
 Cite:
 
@@ -92,7 +98,7 @@ See [Reproducibility and Accessibility](10_reproducibility_accessibility.md) for
 
 Use real heading styles, readable tables with header rows, meaningful link text, and figure captions that summarize the finding. Include text alternatives for essential visuals where the submission format supports them. Check exported documents for readable fonts, usable contrast, correct reading order, and legible mathematical notation.
 
-Check the current course policy before using AI assistance. Verify citations, code, calculations, and claims yourself, and disclose assistance as required. Do not upload private student records or restricted data to an unapproved AI tool. Follow the [data-handling guidance in the final checklist](12_final_checklist.md#sources-research-notes-and-ai-assistance) and obtain the appropriate permissions before using sensitive or restricted information.
+Check the current course policy before using AI assistance. Verify citations, code, calculations, and claims yourself, and disclose assistance as required. See [how to document prompts and changes next to your code](18_ai_assistance.md). Do not upload private student records or restricted data to an unapproved AI tool. Follow the [data-handling guidance in the final checklist](12_final_checklist.md#sources-research-notes-and-ai-assistance) and obtain the appropriate permissions before using sensitive or restricted information.
 
 ## Final report check
 
@@ -100,7 +106,8 @@ Before submitting, a teammate should be able to answer yes to all of these:
 
 - Does the report read like one coherent group project?
 - Is the main question clear?
-- Are the data and sources cited?
+- Can a reader trace the question to the primary paper and each in-text citation to Works Cited?
+- Are the data and outside methods credited where you use them?
 - Does the report include meaningful branches of the research tree?
 - Are failed approaches explained with evidence rather than excuses?
 - Are conclusions limited to what the evidence supports?
@@ -109,4 +116,3 @@ Before submitting, a teammate should be able to answer yes to all of these:
 - Have all API keys, passwords, and secrets been removed?
 
 Next: [Build the Presentation](09_presentation.md)
-

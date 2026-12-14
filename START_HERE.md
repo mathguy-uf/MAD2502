@@ -33,16 +33,18 @@ You normally do **not** need `git push` for the instructor's course repository.
 
 ## First time only
 
-For local use, install Git and Python 3.11 or newer. Open Terminal on macOS/Linux or PowerShell on Windows. In the folder where you want to keep the course, run:
+Install Git. If you use Anaconda or Miniconda, open an Anaconda Prompt or a terminal where Conda works. Otherwise, install Python 3.11 or newer and open Terminal on macOS/Linux or PowerShell on Windows.
+
+Run these commands in the folder where you want to keep the course.
 
 ```text
 git clone https://github.com/mathguy-uf/MAD2502.git
 cd MAD2502
 ```
 
-Create a course-only virtual environment named `.venv`, then use its Python to install the packages and open JupyterLab. Run **only** the block for your operating system. You do not need to activate the environment.
+From the `MAD2502` folder, **choose one** of the three options below. If you use Conda, skip ahead to [Anaconda or Miniconda](#anaconda-or-miniconda). The other two options create a course environment called `.venv` and use its Python directly, so you can skip activation.
 
-**macOS and Linux**
+### macOS and Linux
 
 ```bash
 python3 -m venv .venv
@@ -50,7 +52,7 @@ python3 -m venv .venv
 ./.venv/bin/python -m jupyterlab
 ```
 
-**Windows PowerShell**
+### Windows PowerShell
 
 ```powershell
 py -m venv .venv
@@ -60,17 +62,28 @@ py -m venv .venv
 
 If Windows does not recognize `py` but `python --version` shows Python 3.11 or newer, use `python -m venv .venv` for the first line instead.
 
-**Already using Anaconda?** Use a separate course environment instead of the `.venv` instructions above. In a Conda-enabled terminal, run `conda create -n mad2502 python=3.12 pip`, then `conda activate mad2502`. From the course folder, run `python -m pip install -r requirements.txt` and `python -m jupyterlab` in that activated environment.
+### Anaconda or Miniconda
+
+```bash
+conda create -n mad2502 python=3.12 pip
+conda activate mad2502
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
+
+### Check your setup
+
+In JupyterLab, open `lectures/01_python_basics.ipynb` and [check which Python is running](#check-which-python-is-running) in a temporary cell. Save your work and press **Ctrl+C** in the terminal to stop JupyterLab.
 
 ## Later course sessions
 
-Return to your existing `MAD2502` folder and run `git pull`. Do not clone the repository again. Open JupyterLab with the same Python you used above:
+Return to your existing `MAD2502` folder and run `git pull`. If `requirements.txt` changed, repeat the install command for your option before launching JupyterLab. Conda users should activate `mad2502` before installing packages.
 
 - macOS and Linux: `./.venv/bin/python -m jupyterlab`
 - Windows PowerShell: `.\.venv\Scripts\python.exe -m jupyterlab`
-- Anaconda: `conda activate mad2502`, then `python -m jupyterlab`
+- Anaconda or Miniconda: `conda activate mad2502`, then `python -m jupyterlab`
 
-If the requirements file changes, rerun the matching install command. If an operating-system Python upgrade breaks your `.venv`, rename the old `.venv` folder and run the first-time environment commands again from the course folder using the new Python. Your notebooks are outside `.venv` and do not need to change.
+If a Python upgrade breaks your `.venv`, stop JupyterLab and move the old `.venv` folder outside the repository. Repeat the environment commands for your operating system with the new Python. Your notebooks are outside `.venv` and do not need to change.
 
 ## Useful terminal commands
 
@@ -83,12 +96,10 @@ If the requirements file changes, rerun the matching install command. If an oper
 | `git clone URL` | Makes the first local copy of a repository. |
 | `git pull` | Downloads new course changes into your existing copy. |
 | `git status` | Shows files you have changed locally. |
-| `-m jupyterlab` | Opens JupyterLab when run with the course Python. |
-| `-m pip install package_name` | Installs a package when run with the course Python. |
 
 ## A common Git problem: you changed the instructor notebook
 
-Suppose you edit `lecture_12_graphics.ipynb` and later run:
+Suppose you edit `12_graphics.ipynb` and later run:
 
 ```bash
 git pull
@@ -99,7 +110,7 @@ Git may warn you that your local changes conflict with the updated course file.
 The easiest student workflow is:
 
 1. Make a personal copy before changing a course notebook.
-2. Give the copy a different filename, such as `lecture_12_graphics_jason_work.ipynb`.
+2. Give the copy a different filename, such as `12_graphics_jason_work.ipynb`.
 3. Keep the original course notebook unchanged when possible.
 
 You can always check what Git sees with:
