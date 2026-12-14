@@ -37,6 +37,10 @@ Chapter numbers follow *Python Programming and Numerical Methods*. Not every tex
 | 16 | Least-Squares Regression | [View](16_regression.ipynb) | [Run](https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/16_regression.ipynb) | [Launch](https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/16_regression.ipynb) |
 | 19 | Root Finding | [View](19_root_finding.ipynb) | [Run](https://colab.research.google.com/github/mathguy-uf/MAD2502/blob/main/lectures/19_root_finding.ipynb) | [Launch](https://mybinder.org/v2/gh/mathguy-uf/MAD2502/main?urlpath=lab/tree/lectures/19_root_finding.ipynb) |
 
+## Supplemental chapters
+
+The [Applied Data learning path](../applied_data/README.md) contains standalone original lessons on APIs, web scraping, robots.txt, pandas, data cleaning, PEP 8 and reproducibility. The [Git and Jupyter guide](../START_HERE.md) extends the textbook setup material.
+
 ## Which launch option should I use?
 
 - **View on GitHub** — best for reading the notebook and its saved structure. Nothing executes.

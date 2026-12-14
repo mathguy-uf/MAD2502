@@ -379,3 +379,26 @@ git push
 If you remember the purpose of those five commands, you know enough Git to collaborate on a MAD 2502 capstone project.
 
 [← Return to the capstone guide](README.md)
+
+---
+
+## Hands-on collaboration exercise
+
+Before working on your capstone, use a disposable private practice repository containing a README and two text files. Have one teammate edit the README and the other edit a separate file. Each person should clone, pull, check status, edit, review with git diff, stage only their file, commit and push. Coordinate so one person pushes first; the other integrates the new commits before pushing. Verify that both changes are visible on GitHub and in both local copies.
+
+### Why staging matters
+
+Use git status and git diff before staging. Prefer git add PATH over git add . when learning: it reduces the chance of committing a secret, a huge data file or unrelated notebook output. Use git diff --staged to review the exact changes before committing. A successful commit does not mean the code works: restart the kernel and run all cells first.
+
+### Optional branch exercise
+
+In the practice repository, run git switch -c improve-readme; change the README, stage it, commit, and run git push -u origin improve-readme. On GitHub open a pull request from improve-readme to the default branch. Ask a teammate to read the diff, verify instructions, and approve or suggest changes. Merge when ready, then switch back to the default branch and pull. A pull request is a review of proposed changes; git pull updates your local copy. Do not experiment with conflict resolution in the only copy of your capstone.
+
+If a credential is exposed, revoke or rotate it immediately and tell the affected teammate. Merely deleting the current file is insufficient because old commits and clones can retain it.
+
+### References
+- [Course setup and local Git practice](../START_HERE.md)
+- [GitHub Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+- [GitHub: cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)
+- [GitHub: resolving a merge conflict](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts)
+- [GitHub: removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
